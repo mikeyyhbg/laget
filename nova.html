@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#05080d">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<title>LAGET</title>
+<style>
+:root{--bg:#05080d;--pn:rgba(10,22,34,.72);--ln:#12344a;--c:#2ee6ff;--c2:#1aa3c4;--dim:#5b7d92;--tx:#d8f6ff;--ok:#35f0a0;--bad:#ff4d6d;--warn:#ffb547}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font:14px/1.4 "Segoe UI",system-ui,sans-serif;overflow:hidden}
+body:before{content:"";position:fixed;inset:0;background:
+ radial-gradient(circle at 50% 45%,rgba(46,230,255,.08),transparent 55%),
+ linear-gradient(rgba(46,230,255,.035) 1px,transparent 1px) 0 0/40px 40px,
+ linear-gradient(90deg,rgba(46,230,255,.035) 1px,transparent 1px) 0 0/40px 40px;pointer-events:none}
+.mono{font-family:Consolas,"Cascadia Mono",monospace}
+header{display:flex;align-items:center;justify-content:space-between;padding:14px 26px;position:relative;z-index:2}
+.brand{display:flex;align-items:center;gap:14px}
+.logo{width:38px;height:38px;border-radius:50%;border:2px solid var(--c);box-shadow:0 0 14px var(--c),inset 0 0 10px var(--c);display:grid;place-items:center}
+.logo:after{content:"";width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 12px var(--c)}
+.brand b{letter-spacing:.45em;font-size:22px;font-weight:400}
+.brand small{display:block;color:var(--dim);letter-spacing:.3em;font-size:10px}
+.status{border:1px solid var(--c2);padding:6px 22px;letter-spacing:.35em;color:var(--c);font-size:12px;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);background:rgba(46,230,255,.06)}
+.status i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 8px var(--ok);margin-right:10px;animation:bl 2s infinite}
+@keyframes bl{50%{opacity:.3}}
+.clock{text-align:right}.clock b{font-size:30px;font-weight:300;letter-spacing:.12em}.clock small{display:block;color:var(--dim);font-size:11px;letter-spacing:.2em}
+main{display:grid;grid-template-columns:minmax(250px,1fr) minmax(360px,1.25fr) minmax(250px,1fr);gap:18px;padding:0 26px 18px;height:calc(100% - 100px);position:relative;z-index:2}
+.col{display:flex;flex-direction:column;gap:14px;min-height:0;overflow-y:auto;overflow-x:hidden;padding:2px 6px 2px 2px}
+.col>.pn{flex:0 0 auto}
+.col>.pn.scroll{flex:1 0 auto;overflow:visible}
+.col.center{overflow:visible}
+*::-webkit-scrollbar{width:5px;height:5px}*::-webkit-scrollbar-track{background:transparent}*::-webkit-scrollbar-thumb{background:#12344a;border-radius:3px}*::-webkit-scrollbar-thumb:hover{background:var(--c2)}*::-webkit-scrollbar-corner{background:transparent}
+*{scrollbar-width:thin;scrollbar-color:#12344a transparent}
+.pn{background:var(--pn);border:1px solid var(--ln);position:relative;padding:14px 16px;min-height:0}
+.pn:before,.pn:after{content:"";position:absolute;width:14px;height:14px;border:2px solid var(--c)}
+.pn:before{top:-2px;left:-2px;border-right:0;border-bottom:0}.pn:after{bottom:-2px;right:-2px;border-left:0;border-top:0}
+.pn h3{margin:0 0 10px;font-size:11px;letter-spacing:.3em;color:var(--c);font-weight:600;display:flex;justify-content:space-between}
+.pn h3 span{color:var(--dim);font-weight:400}
+.big{font-size:26px;font-weight:300;letter-spacing:.03em}
+.row{display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px dashed rgba(46,230,255,.08);gap:10px}
+.row:last-child{border-bottom:0}.row span:first-child{color:#9cc3d4;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pos{color:var(--ok)}.neg{color:var(--bad)}.wrn{color:var(--warn)}.dim{color:var(--dim)}
+.bar{height:4px;background:rgba(46,230,255,.12);margin-top:6px}.bar i{display:block;height:100%;background:var(--c);box-shadow:0 0 8px var(--c)}
+.scroll{overflow:auto;flex:1;min-height:0}
+.scroll::-webkit-scrollbar{width:4px}.scroll::-webkit-scrollbar-thumb{background:var(--c2)}
+.center{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.core{position:relative;width:min(44vh,100%);aspect-ratio:1}
+.core svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.r1{animation:sp 40s linear infinite}.r2{animation:sp 22s linear infinite reverse}.r3{animation:sp 70s linear infinite}
+.core g{transform-origin:200px 200px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.pulse{animation:pu 3.2s ease-in-out infinite;transform-origin:200px 200px}
+@keyframes pu{50%{transform:scale(1.06);opacity:.75}}
+.coretext{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none}
+.coretext small{color:var(--dim);letter-spacing:.3em;font-size:10px}
+.coretext b{font-size:clamp(16px,3vh,30px);max-width:62%;font-weight:300;color:#fff;text-shadow:0 0 14px var(--c)}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:100%}
+.trio .pn{text-align:center;padding:10px}.trio .big{font-size:20px}
+.alert{padding:7px 10px;border-left:3px solid var(--bad);background:rgba(255,77,109,.07);margin-bottom:6px;font-size:13px}
+.alert.w{border-color:var(--warn);background:rgba(255,181,71,.07)}
+.alert.o{border-color:var(--ok);background:rgba(53,240,160,.06)}
+.ev{display:grid;grid-template-columns:58px 1fr auto;gap:8px;padding:5px 0;border-bottom:1px dashed rgba(46,230,255,.08);font-size:13px}
+.ev .dim{font-size:11px}
+.lbl{font-size:10px;letter-spacing:.2em;color:var(--dim);margin-bottom:2px}
+
+.tabs{display:flex;gap:8px}
+.tab{background:rgba(46,230,255,.05);border:1px solid var(--ln);color:var(--dim);padding:9px 22px;letter-spacing:.3em;font-size:12px;cursor:pointer;font-family:Consolas,monospace;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%);transition:.2s}
+.tab:hover{color:var(--tx);border-color:var(--c2)}
+.tab.on{color:var(--bg);background:var(--c);border-color:var(--c);box-shadow:0 0 18px rgba(46,230,255,.5)}
+#appv{display:none;position:absolute;top:78px;left:0;right:0;bottom:0;z-index:3;background:var(--bg)}
+#appv iframe{width:100%;height:100%;border:0;border-top:1px solid var(--ln)}
+body.app main,body.app footer{display:none}
+body.app #appv{display:block}
+.clk2{cursor:pointer}
+.dbtn{background:rgba(46,230,255,.06);border:1px solid var(--ln);color:var(--c);width:24px;height:24px;cursor:pointer;font:12px Consolas,monospace;padding:0}
+.dbtn:hover{border-color:var(--c)}
+.dinp{background:rgba(46,230,255,.06);border:1px solid var(--ln);color:var(--tx);font:11px Consolas,monospace;height:24px;padding:0 4px;color-scheme:dark}
+.pn .go{float:right;font-size:10px;letter-spacing:.2em;color:var(--c);cursor:pointer;opacity:.7}
+.pn .go:hover{opacity:1}
+footer{position:fixed;bottom:6px;left:26px;right:26px;display:flex;justify-content:space-between;font-size:10px;letter-spacing:.25em;color:var(--dim);z-index:2}
+.empty{color:var(--dim);font-size:13px}
+@media (max-width:1000px){html,body{overflow:auto}main{grid-template-columns:1fr;height:auto}.core{width:min(80vw,380px)}}
+@media (max-width:700px){
+html,body{height:auto;overflow:visible}
+header{flex-wrap:wrap;gap:10px;padding:10px 12px}
+.brand b{font-size:18px;letter-spacing:.35em}.brand small{display:none}
+.status{display:none}
+.clock b{font-size:18px}.clock small{font-size:9px}
+.tabs{order:3;flex:1 1 100%}.tab{flex:1;padding:9px 6px;letter-spacing:.15em}
+main{padding:0 12px 18px}
+.core{width:min(86vw,340px)}
+.trio{gap:6px}.trio .big{font-size:15px}.trio .pn{padding:8px 4px}
+footer{position:static;padding:8px 12px 14px;flex-direction:column;gap:4px}
+footer span:last-child{display:none}
+body.app{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+body.app header{flex:0 0 auto}
+body.app #appv{position:static;flex:1 1 auto;min-height:0}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="logo"></div><div><b>LAGET</b><small>SALES &amp; PROFIT TRACKER · PRIVAT · LOKALT</small></div></div>
+ <div class="tabs"><button class="tab on" id="t_d" onclick="view('d')">◈ DASHBOARD</button><button class="tab" id="t_a" onclick="view('a')">▤ BOKFÖRING</button></div>
+ <div style="display:flex;align-items:center;gap:22px"><div class="status mono"><i></i><span id="st">ONLINE</span></div><div class="clock mono"><b id="clk">--:--:--</b><small id="dt"></small></div></div>
+</header>
+<div id="appv"><iframe id="appf" title="Bokföring"></iframe></div>
+<main>
+ <section class="col">
+  <div class="pn"><h3>01 · PENGAR <span id="bkn"></span></h3><span class="go" onclick="openApp('mon')">ÖPPNA ›</span><div class="lbl">HOS VÄXLARE</div><div class="big mono" id="bank">–</div><div id="banks" style="margin-top:8px"></div></div>
+  <div class="pn"><h3>02 · KUNDFORDRINGAR <span id="rcn"></span></h3><span class="go" onclick="openApp('debt')">SKULDER ›</span><div class="lbl">KUNDER ÄR SKYLDIGA</div><div class="big mono neg" id="recv">–</div><div id="debtors" style="margin-top:8px"></div><div id="privbox"></div></div>
+  <div class="pn scroll"><h3>03 · LAGER <span id="lgn"></span></h3><span class="go" onclick="openApp('lag')">ÖPPNA ›</span><div class="lbl">LAGERVÄRDE (INKÖPSPRIS)</div><div class="big mono" id="stock">–</div><div id="stocks" style="margin-top:8px"></div></div>
+ </section>
+ <section class="col center">
+  <div class="core">
+   <svg viewBox="0 0 400 400" aria-hidden="true">
+    <defs><radialGradient id="gl"><stop offset="0" stop-color="#2ee6ff" stop-opacity=".55"/><stop offset=".55" stop-color="#2ee6ff" stop-opacity=".08"/><stop offset="1" stop-color="#2ee6ff" stop-opacity="0"/></radialGradient></defs>
+    <circle cx="200" cy="200" r="120" fill="url(#gl)" class="pulse"/>
+    <g class="r3"><circle cx="200" cy="200" r="190" fill="none" stroke="#12344a" stroke-width="1"/><circle cx="200" cy="200" r="190" fill="none" stroke="#2ee6ff" stroke-width="2" stroke-dasharray="2 14" opacity=".6"/></g>
+    <g class="r1"><circle cx="200" cy="200" r="165" fill="none" stroke="#2ee6ff" stroke-width="6" stroke-dasharray="120 40 30 40 200 60" opacity=".55"/></g>
+    <g class="r2"><circle cx="200" cy="200" r="140" fill="none" stroke="#1aa3c4" stroke-width="2" stroke-dasharray="60 20 8 20"/></g>
+    <g id="arcs"></g>
+    <circle cx="200" cy="200" r="98" fill="rgba(5,8,13,.85)" stroke="#2ee6ff" stroke-width="1.5"/>
+    <g class="r2"><polygon points="200,118 271,159 271,241 200,282 129,241 129,159" fill="none" stroke="#2ee6ff" stroke-width="1" opacity=".35"/></g>
+   </svg>
+   <div class="coretext"><small>TOTALT VÄRDE</small><b class="mono" id="tot">–</b><small id="totsub" style="font-size:9px;letter-spacing:.2em">ALLT DU ÄGER</small></div>
+  </div>
+  <div id="legend" class="mono" style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;font-size:11px;letter-spacing:.08em;margin-top:-4px"></div>
+  <div class="trio">
+   <div class="pn"><div class="lbl" id="mlbl">OMSÄTTNING</div><div class="big mono" id="mrev">–</div></div>
+   <div class="pn"><div class="lbl">VINST</div><div class="big mono" id="mpro">–</div></div>
+   <div class="pn"><div class="lbl">FÖRSÄLJNINGAR</div><div class="big mono" id="mcnt">–</div></div>
+  </div>
+ </section>
+ <section class="col">
+  <div class="pn"><h3>04 · VARNINGAR <span id="aln"></span></h3><div id="alerts"></div></div>
+  <div class="pn"><h3 style="align-items:center">05 · <span id="dlbl" style="color:var(--c);flex:1;margin-left:6px">IDAG</span><span style="display:flex;gap:4px;align-items:center"><button class="dbtn" onclick="dayShift(-1)" title="Dagen innan">‹</button><input type="date" id="dsel" class="dinp" onchange="daySet(this.value)"><button class="dbtn" onclick="dayShift(1)" title="Dagen efter">›</button><button class="dbtn" onclick="daySet('')" title="Idag">●</button></span></h3><div class="row"><span>Försäljning</span><b class="mono" id="trev">–</b></div><div class="row"><span>Inbetalt</span><b class="mono pos" id="tpay">–</b></div><div class="row"><span>Vinst</span><b class="mono" id="tpro">–</b></div><div id="dlist" style="margin-top:8px"></div></div>
+  <div class="pn"><h3>08 · INVESTERINGAR <span id="ivn"></span></h3><span class="go" onclick="openApp('inv')">ÖPPNA ›</span><div class="lbl">KVAR ATT FÅ TILLBAKA</div><div class="big mono" id="ivl" style="font-size:20px">–</div><div id="ivs" style="margin-top:6px"></div></div>
+  <div class="pn scroll"><h3>06 · SENASTE HÄNDELSER <span class="go" style="float:none" onclick="openApp('rep')">RAPPORT ›</span></h3><div id="events"></div></div>
+ </section>
+</main>
+<footer class="mono"><span id="upd">LÄSER DATA…</span><span>ALT+1 DASHBOARD · ALT+2 BOKFÖRING · INGET LÄMNAR DATORN</span></footer>
+<script>
+const K='spt1';
+let FX={};const fxr=c=>!c||c==='SEK'?1:(FX[c]&&+FX[c].r)||(c==='EUR'?11:10);
+const kr=n=>Math.round(n).toLocaleString('sv-SE')+' kr';
+const qn=n=>String(Math.round(n*100)/100).replace('.',',');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const loc=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const $=id=>document.getElementById(id);
+const days=d=>Math.max(0,Math.floor((Date.now()-new Date(d))/864e5));
+
+function tick(){const d=new Date();$('clk').textContent=pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds());
+ $('dt').textContent=d.toLocaleDateString('sv-SE',{weekday:'short',day:'numeric',month:'short',year:'numeric'}).toUpperCase()}
+setInterval(tick,1000);tick();
+
+let last='';
+let RX=null;window.addEventListener('message',e=>{if(e.data&&typeof e.data.laget==='string'){RX=e.data.laget;load()}});
+function load(){let raw=null;try{raw=localStorage.getItem(K)}catch(e){}if(RX!=null)raw=RX;
+ if(raw===last)return;last=raw;let S=null;try{S=JSON.parse(raw)}catch(e){}FX=(S&&S.fx)||{};
+ if(!S||!S.batches){$('st').textContent='INGEN DATA';$('upd').textContent='ÖPPNA APPEN (index.html) I SAMMA WEBBLÄSARE FÖRST';return}
+ render(S);$('st').textContent='ONLINE';$('upd').textContent='UPPDATERAD '+new Date().toLocaleTimeString('sv-SE')}
+
+let SELD='';
+function daySet(v){SELD=v||'';last='';load()}
+function dayShift(n){const b=SELD||loc(new Date()),d=new Date(b+'T12:00');d.setDate(d.getDate()+n);const v=loc(d);daySet(v===loc(new Date())?'':v)}
+function render(S){
+ const T=loc(new Date()),M=T.slice(0,7),B=S.batches||[];
+ const lostQ=b=>(b.costs||[]).reduce((a,x)=>a+(x.lost||0),0);
+ // bank
+ const banks=S.bank||[],bank=banks.reduce((a,x)=>a+(+x.a||0),0);
+ $('bank').textContent=kr(bank);$('bkn').textContent=banks.length+' VÄXLARE';
+ const mx=Math.max(1,...banks.map(x=>Math.abs(x.a||0)));
+ $('banks').innerHTML=banks.slice().sort((p,q)=>q.a-p.a).map(x=>`<div class="row"><span>${esc(x.n)}</span><span class="mono">${kr(x.a)}</span></div><div class="bar"><i style="width:${Math.max(2,Math.abs(x.a)/mx*100)}%"></i></div>`).join('')||'<div class="empty">Inga växlare</div>';
+ // receivables
+ const deb={};let recv=0,over=0;
+ B.forEach(b=>(b.sales||[]).forEach(x=>{const o=x.q*x.p-x.paid;if(o<=0.004)return;recv+=o;const n=(x.c||'').trim()||'(utan namn)';const r=deb[n]||(deb[n]={n,o:0,due:''});r.o+=o;if(x.due&&(!r.due||x.due<r.due))r.due=x.due;if(x.due&&x.due<T)over+=o}));
+ const DL=Object.values(deb).sort((p,q)=>q.o-p.o);
+ $('recv').textContent=kr(recv);$('rcn').textContent=DL.length+' KUNDER';
+ $('debtors').innerHTML=DL.slice(0,6).map(r=>`<div class="row"><span>${esc(r.n)}${r.due&&r.due<T?' <i class="neg" style="font-style:normal">●</i>':''}</span><span class="mono">${kr(r.o)}</span></div>`).join('')||'<div class="empty pos">Ingen är skyldig något</div>';
+ // private debts owed to the user
+ const PV=(S.priv||[]).map(o=>({n:(o.who||'').trim()||'(utan namn)',l:Math.max(0,(+o.amt||0)-(o.pays||[]).reduce((a,y)=>a+(+y.a||0),0))*fxr(o.cur),due:o.due||''})).filter(o=>o.l>0.004);
+ const pvm={};PV.forEach(o=>{const r=pvm[o.n]||(pvm[o.n]={n:o.n,l:0,due:''});r.l+=o.l;if(o.due&&(!r.due||o.due<r.due))r.due=o.due});
+ const PL=Object.values(pvm).sort((p,q)=>q.l-p.l),priv=PL.reduce((a,o)=>a+o.l,0);
+ $('privbox').innerHTML=PL.length?`<div style="margin-top:12px;padding-top:10px;border-top:1px solid var(--ln)"><div class="lbl" style="display:flex;justify-content:space-between"><span>PRIVATA SKULDER TILL DIG</span><span class="go" style="float:none;letter-spacing:.2em" onclick="openApp('priv')">ÖPPNA ›</span></div><div class="mono" style="font-size:20px;color:#b48cff">${kr(priv)}</div>${PL.slice(0,5).map(o=>`<div class="row"><span>${esc(o.n)}${o.due&&o.due<T?' <i class="neg" style="font-style:normal">●</i>':''}</span><span class="mono">${kr(o.l)}</span></div>`).join('')}</div>`:'';
+ // stock
+ let stock=0;const SL=[];
+ B.forEach(b=>{const sold=(b.sales||[]).reduce((a,x)=>a+x.q,0),rem=Math.round((b.qty-sold-lostQ(b))*1000)/1000;if(rem>0.0005&&!b.closed){stock+=rem*b.cost;SL.push({n:b.name,rem,v:rem*b.cost,age:days(b.date)})}});
+ // old stock is shown in the same panel and counted in the stock value
+ const OL=(S.old||[]).filter(x=>(+x.q||0)>0),ov=OL.reduce((a,x)=>a+(+x.q||0)*(+x.v||0),0);
+ const ALL=SL.map(s=>({...s,old:0})).concat(OL.map(x=>({n:x.n,rem:+x.q||0,v:(+x.q||0)*(+x.v||0),age:x.d?days(x.d):null,old:1})));
+ $('stock').textContent=kr(stock+ov);$('lgn').textContent=SL.length+' OMGÅNGAR'+(OL.length?' · '+OL.length+' GAMLA':'');
+ $('stocks').innerHTML=ALL.sort((p,q)=>q.v-p.v).map(s=>`<div class="row"><span>${esc(s.n)} <span class="dim">· ${qn(s.rem)} st${s.old?' · gammalt':''}</span></span><span class="mono ${s.age==null?'dim':s.age>=28?'neg':s.age>=14?'wrn':'pos'}">${s.age==null?'–':s.age+' d'}</span></div>`).join('')||'<div class="empty">Tomt lager</div>';
+
+ // investments: what is still to come back counts as an asset
+ const nsum=t=>String(t||'').split(/\n/).reduce((a,l)=>{const m=l.match(/^\s*([+\-−–])\s*(\d[\d\s.,]*)\s*(k(?![a-zåäö]))?/i);if(!m)return a;let s2=m[2].trim().replace(/\s/g,'');if(/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(s2))s2=s2.replace(/\./g,'');let v=(parseFloat(s2.replace(',','.'))||0)*(m[3]?1000:1);return a+(m[1]==='+'?v:-v)},0);
+ const IV=(S.inv||[]).map(x=>{const lb=x.bid&&(S.batches||[]).find(z=>z.id===x.bid),b=(x.rets||[]).reduce((a,r)=>a+(+r.a||0),0)+nsum(x.nt)+(lb?lb.sales.reduce((a,y)=>a+(+y.paid||0),0):0);return{n:x.n,a:+x.a||0,b,l:Math.max(0,(+x.a||0)-b),lk:!!lb}});
+ const ivl=IV.reduce((a,x)=>a+x.l,0),ivT=IV.filter(x=>!x.lk).reduce((a,x)=>a+x.l,0);
+ const supD=[...(S.inv||[]),...(S.batches||[])].reduce((a,o)=>{const p=o.sup;if(!p)return a;const l=Math.max(0,(p.inv||[]).reduce((s,y)=>s+(+y.a||0),0)-(p.pays||[]).reduce((s,y)=>s+(+y.a||0),0));const fon=p.fon!=null?!!p.fon:o.fxi?o.fxi.fee>0:!!S.feeOn,fee=p.fee??(o.fxi&&o.fxi.fee)??S.fee??14,ff=(p.cur||'SEK')!=='SEK'&&fon&&fee>0&&fee<100?100/(100-fee):1;return a+l*fxr(p.cur)*ff},0);
+ $('ivl').textContent=kr(ivl);$('ivn').textContent=IV.length?IV.length+' ST':'';
+ $('ivs').innerHTML=IV.map(x=>{const pc=x.a?Math.min(100,Math.round(x.b/x.a*100)):0;return `<div class="row"><span>${esc(x.n)}</span><span class="mono ${x.b>=x.a?'pos':''}">${pc} %${x.l>0?' · '+kr(x.l):' ✓'}</span></div><div class="bar"><i style="width:${Math.max(2,pc)}%;background:${x.b>=x.a?'var(--ok)':'#35f0a0'}"></i></div>`}).join('')||'<div class="empty">Inga investeringar</div>';
+ // total
+ const tot=bank+recv+priv+stock+ov+ivT-supD;$('tot').textContent=kr(tot);{const L=kr(tot).length,c=$('tot');c.style.fontSize=L>12?'clamp(14px,2.3vh,22px)':''}
+ // arcs: share of bank / recv / stock
+ const parts=[[bank,'#2ee6ff'],[recv,'#ff4d6d'],[priv,'#b48cff'],[stock+ov,'#ffb547'],[ivT,'#35f0a0']],sum=parts.reduce((a,p)=>a+Math.max(0,p[0]),0)||1;
+ let a0=-90,arcs='';const R=115,cx=200,cy=200;
+ parts.forEach(([v,c])=>{const sw=Math.max(0,v)/sum*360;if(sw<1)return;const a1=a0+sw-2,p=(a)=>[cx+R*Math.cos(a*Math.PI/180),cy+R*Math.sin(a*Math.PI/180)],[x0,y0]=p(a0),[x1,y1]=p(a1);
+  arcs+=`<path d="M${x0} ${y0} A${R} ${R} 0 ${sw>180?1:0} 1 ${x1} ${y1}" fill="none" stroke="${c}" stroke-width="8" stroke-linecap="round" opacity=".9" style="filter:drop-shadow(0 0 6px ${c})"/>`;a0+=sw});
+ $('arcs').innerHTML=arcs;
+ $('legend').innerHTML=[['Växlare',bank,'#2ee6ff'],['Fordringar',recv,'#ff4d6d'],['Privata skulder',priv,'#b48cff'],['Lager',stock+ov,'#ffb547'],['Investeringar',ivT,'#35f0a0'],['Skuld leverantörer',-supD,'#ff8a3d']].filter(x=>x[1]!==0&&!isNaN(x[1])).map(([n,v,c])=>`<span><i style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${c};box-shadow:0 0 6px ${c};margin-right:6px"></i>${n} <span class="dim">${kr(v)}</span></span>`).join('');
+ // month & today
+ const DD=SELD||T;let mrev=0,mpro=0,mcnt=0,trev=0,tpro=0,tpay=0,tcogs=0,tcost=0;const EV=[],DL2=[];
+ B.forEach(b=>{(b.sales||[]).forEach(x=>{const d=x.d||b.date,r=x.q*x.p,pr=x.q*(x.p-b.cost);
+   if(d.startsWith(M)){mrev+=r;mpro+=pr;mcnt++}if(d===DD){trev+=r;tpro+=pr;tcogs+=x.q*b.cost;DL2.push({k:'s',t:`${qn(x.q)} st ${esc(b.name)}${x.c?' · '+esc(x.c):''}`,a:r,pr})}
+   EV.push({d,t:`Sålde ${qn(x.q)} st ${esc(b.name)}${x.c?' till '+esc(x.c):''}`,a:r,c:''});
+   (x.pays||[]).forEach(y=>{if(y.d===DD){tpay+=y.a;DL2.push({k:'p',t:`${esc(x.c||'Kund')} · ${esc(b.name)}`,a:y.a})}EV.push({d:y.d,t:`${esc(x.c||'Kund')} betalade`,a:y.a,c:'pos'})});
+   if(!(x.pays||[]).length&&x.paid>0&&d===DD){tpay+=x.paid;DL2.push({k:'p',t:`${esc(x.c||'Kund')} · betalt vid köp`,a:x.paid})}});
+  (b.costs||[]).forEach(x=>{const d=x.d||b.date;if(d.startsWith(M)){mpro-=x.a}if(d===DD){tpro-=x.a;tcost+=x.a;DL2.push({k:'c',t:esc(x.t)+' · '+esc(b.name),a:x.a})}EV.push({d,t:esc(x.t)+' · '+esc(b.name),a:-x.a,c:'neg'})})});
+ (S.gen||[]).forEach(x=>{if((x.d||'').startsWith(M))mpro-=x.a;EV.push({d:x.d,t:esc(x.t),a:-x.a,c:'neg'})});
+ $('mlbl').textContent='OMSÄTTNING '+M;$('mrev').textContent=kr(mrev);$('mpro').textContent=kr(mpro);$('mpro').className='big mono '+(mpro<0?'neg':'pos');$('mcnt').textContent=mcnt;
+ (S.priv||[]).forEach(o=>(o.pays||[]).forEach(y=>{if(y.d===DD){const v=y.a*fxr(o.cur);tpay+=v;DL2.push({k:'p',t:esc(o.who||'')+' · privat skuld',a:v})}}));
+ (S.inv||[]).forEach(x=>(x.rets||[]).forEach(r=>{if(r.d===DD){tpay+=r.a;DL2.push({k:'p',t:esc(x.n)+(r.f?' · '+esc(r.f):'')+' · investering',a:r.a})}}));
+ (S.gen||[]).forEach(x=>{if(x.d===DD){tpro-=x.a;tcost+=x.a;DL2.push({k:'c',t:esc(x.t)+' · allmän',a:x.a})}});
+ {const yd=new Date();yd.setDate(yd.getDate()-1);$('dlbl').textContent=DD===T?'IDAG':DD===loc(yd)?'IGÅR':new Date(DD+'T12:00').toLocaleDateString('sv-SE',{weekday:'short',day:'numeric',month:'short'}).toUpperCase();
+  const di=$('dsel');if(document.activeElement!==di)di.value=DD;
+  const sec=(h,k,f)=>{const L=DL2.filter(e=>e.k===k);return L.length?`<div class="lbl" style="margin:10px 0 2px">${h}</div>`+L.map(f).join(''):''};
+  const ln=(t,a,c,sub)=>`<div class="ev" style="grid-template-columns:1fr auto"><span>${t}${sub?'<br><span class="dim" style="font-size:11px">'+sub+'</span>':''}</span><span class="mono ${c}">${a}</span></div>`;
+  $('dlist').innerHTML=(DL2.length?`<div class="mono dim" style="font-size:11px;line-height:1.6;padding:6px 8px;border:1px dashed var(--ln);margin-top:6px">VINST = ${kr(trev)} sålt − ${kr(tcogs)} inköpspris${tcost?' − '+kr(tcost)+' kostnader':''} = <span class="${tpro<0?'neg':'pos'}">${kr(tpro)}</span><br>INBETALT räknas inte in i vinsten</div>`:'')
+   +sec('FÖRSÄLJNING · BELOPP OCH VINST','s',e=>ln(e.t,kr(e.a),'',`vinst <span class="${e.pr<0?'neg':'pos'}">${e.pr<0?'−':'+'}${kr(Math.abs(e.pr))}</span>`))
+   +sec('INBETALT','p',e=>ln(e.t,'+'+kr(e.a),'pos'))
+   +sec('KOSTNADER','c',e=>ln(e.t,'−'+kr(e.a),'neg'))
+   ||'<div class="empty">Inget den här dagen</div>'}
+ $('trev').textContent=kr(trev);$('tpay').textContent=kr(tpay);$('tpro').textContent=kr(tpro);$('tpro').className='mono '+(tpro<0?'neg':tpro>0?'pos':'');
+ $('events').innerHTML=EV.filter(e=>e.d).sort((p,q)=>p.d<q.d?1:-1).slice(0,25).map(e=>`<div class="ev"><span class="dim mono">${e.d.slice(5)}</span><span>${e.t}</span><span class="mono ${e.c}">${e.a<0?'−':'+'}${kr(Math.abs(e.a))}</span></div>`).join('')||'<div class="empty">Inga händelser än</div>';
+ // alerts
+ const AL=[];
+ DL.filter(r=>r.due&&r.due<T).forEach(r=>AL.push(`<div class="alert"><b>${esc(r.n)}</b> · ${kr(r.o)} förfallen sedan ${days(r.due)} d</div>`));
+ DL.filter(r=>r.due&&r.due>=T&&(new Date(r.due)-new Date(T))/864e5<=7).forEach(r=>AL.push(`<div class="alert w"><b>${esc(r.n)}</b> · ${kr(r.o)} förfaller ${r.due}</div>`));
+ SL.filter(s=>s.age>=28).forEach(s=>AL.push(`<div class="alert w"><b>${esc(s.n)}</b> · ${qn(s.rem)} st legat i ${s.age} dagar</div>`));
+ (S.owe||[]).forEach(o=>{const l=o.amt-(o.pays||[]).reduce((a,y)=>a+y.a,0);if(l>0.004&&o.due&&o.due<T)AL.push(`<div class="alert">Du är skyldig <b>${esc(o.who)}</b> ${kr(l)} · förföll ${o.due}</div>`)});
+ $('aln').textContent=AL.length?AL.length+' AKTIVA':'';
+ $('alerts').innerHTML=AL.slice(0,6).join('')||'<div class="alert o">Allt ser bra ut. Inga förfallna skulder.</div>';
+}
+function view(v){document.body.classList.toggle('app',v==='a');$('t_d').classList.toggle('on',v==='d');$('t_a').classList.toggle('on',v==='a');
+ const f=$('appf');if(v==='a'&&!f.src)f.src='index.html';if(v==='d'){last='';load()}
+ try{localStorage.setItem('nova_view',v)}catch(e){}}
+function openApp(page){view('a');$('appf').src='index.html#'+page}
+document.addEventListener('keydown',e=>{if(e.altKey&&e.key==='1')view('d');if(e.altKey&&e.key==='2')view('a')});
+{const f=$('appf');if(f&&!f.src)f.src='index.html'}load();setInterval(()=>{if(!document.body.classList.contains('app'))load()},3000);
+try{if(localStorage.getItem('nova_view')==='a')view('a')}catch(e){}window.addEventListener('storage',e=>{if(e.key===K)load()});
+</script>
+<script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
+</body>
+</html>

@@ -1,0 +1,717 @@
+<!doctype html>
+<html lang="sv"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#05080d">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<title>LAGET</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f6f7f9;--card:#fff;--tx:#1a1d23;--mu:#6b7280;--ac:#2563eb;--ln:#e5e7eb;--ok:#15803d;--bad:#b91c1c;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111317;--card:#1a1d23;--tx:#eceef2;--mu:#9aa1ad;--ac:#6ea0ff;--ln:#2b303a;--ok:#4ade80;--bad:#f87171;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#111317;--card:#1a1d23;--tx:#eceef2;--mu:#9aa1ad;--ac:#6ea0ff;--ln:#2b303a;--ok:#4ade80;--bad:#f87171;color-scheme:dark}
+html,body{margin:0}body{background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+#app{display:flex;gap:16px;padding:16px;max-width:1100px;margin:0 auto;flex-wrap:wrap}
+#nav{flex:0 0 220px;display:flex;flex-direction:column;gap:6px}
+#main{flex:1 1 480px;min-width:0}
+#nav button{text-align:left;background:var(--card);color:var(--tx);border:1px solid var(--ln);border-radius:8px;padding:9px 12px;cursor:pointer;font:inherit}
+#nav button.on{border-color:var(--ac);color:var(--ac);font-weight:600}
+#nav small{display:block;color:var(--mu);font-weight:400}
+h2{margin:0 0 4px}.mu{color:var(--mu)}
+.aif{position:fixed;right:20px;bottom:20px;z-index:50;background:var(--ac);color:#fff;border:0;border-radius:999px;padding:12px 18px;font:inherit;font-weight:600;cursor:pointer;box-shadow:0 4px 16px rgba(0,0,0,.35)}
+.aip{position:fixed;right:20px;bottom:20px;z-index:50;width:min(420px,calc(100vw - 40px));max-height:calc(100vh - 40px);overflow:auto;background:var(--card);border:1px solid var(--ac);border-radius:12px;padding:12px;box-shadow:0 8px 30px rgba(0,0,0,.45)}
+.aib{margin-top:8px;padding:10px;border:1px solid var(--ln);border-radius:8px;font-size:14px;line-height:1.6}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:12px;margin:12px 0}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:12px 0}
+.kp div{background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:10px}
+.kp span{display:block;color:var(--mu);font-size:12px}.kp b{font-size:18px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+input,select,textarea{background:var(--bg);color:var(--tx);border:1px solid var(--ln);border-radius:6px;padding:8px;font:inherit;min-width:0}
+.row input{flex:1 1 110px}
+button.p{background:var(--ac);color:#fff;border:0;border-radius:6px;padding:8px 14px;cursor:pointer;font:inherit}
+.row button{background:var(--card);color:var(--tx);border:1px solid var(--ln);border-radius:6px;padding:8px 12px;cursor:pointer;font:inherit}
+.row button.p{background:var(--ac);color:#fff;border:0}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:6px 8px;border-bottom:1px solid var(--ln);text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left}
+th{color:var(--mu);font-weight:500}.pos{color:var(--ok)}.neg{color:var(--bad)}.ag0,#nav small.ag0{color:var(--ok)}.ag1,#nav small.ag1{color:#d97706}.ag2,#nav small.ag2{color:var(--bad)}
+td button{background:none;border:0;color:var(--mu);cursor:pointer}
+textarea{width:100%;height:160px;font-family:monospace;font-size:12px}
+.pg{margin:14px 0 6px;display:flex;justify-content:space-between;align-items:baseline;gap:8px}.pg b{font-size:16px}.pg span{color:var(--mu);font-size:12px}
+.pc{display:block;width:100%;text-align:left;background:var(--card);color:var(--tx);border:1px solid var(--ln);border-radius:10px;padding:11px 12px;margin:6px 0;cursor:pointer;font:inherit}
+.pc .t{display:flex;justify-content:space-between;gap:8px;font-weight:600}.pc .m{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mu);margin-top:4px}
+.pc .bar{height:4px;background:var(--ln);border-radius:2px;margin-top:8px;overflow:hidden}.pc .bar i{display:block;height:100%;background:var(--ac)}
+.pc.done{opacity:.75}.bk{background:none;border:0;color:var(--ac);font:inherit;padding:2px 0 8px;cursor:pointer}
+#mnav{display:none}
+@media (max-width:700px){
+#app{padding:8px;gap:8px}
+#mnav{display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:41;flex:1 1 100%;background:var(--card);color:var(--tx);border:1px solid var(--ln);border-radius:8px;padding:11px 14px;font:inherit;font-weight:600;cursor:pointer}
+#mnav .ic{font-size:20px;line-height:1}#mnav .ch{margin-left:auto;color:var(--mu);transition:transform .15s}
+body.navo #mnav .ch{transform:rotate(180deg)}
+#nav{display:none;flex:1 1 100%;margin-top:-2px}
+body.navo #nav{display:flex}
+#nav button{padding:11px 12px}
+#main{flex:1 1 100%}
+input,select,textarea{font-size:16px}
+.row button,button.p{padding:10px 14px}
+.aif{right:12px;bottom:12px}
+.kp{grid-template-columns:repeat(2,1fr)}
+}
+.fb{display:inline-block;background:var(--card);color:var(--tx);border:1px solid var(--ln);border-radius:6px;padding:8px 12px;cursor:pointer}
+</style></head>
+<body><div id="app"><button id="mnav" onclick="document.body.classList.toggle('navo')"><span class="ic">☰</span><span id="mnavt">Meny</span><span class="ch">▾</span></button><div id="nav"></div><div id="main"></div></div><div id="ai"></div>
+<script>
+const K='spt1';let S=null;
+try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
+function seed(){return{gen:[],batches:[]}}
+if(!S||!S.batches)S=seed();S.reps=S.reps||[];S.lagers=S.lagers||[];S.owe=S.owe||[];S.priv=S.priv||[];S.bg=S.bg||[];let RP='all',RE=0,LP='all',LE=0;
+let V='rep',M=(d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'))(new Date()),P=null,R=null,D={},SE=0,LS=null;
+try{D=JSON.parse(localStorage.getItem(K+'d'))||{}}catch(e){}
+const $=s=>document.querySelector(s);
+const sortSales=()=>{(S&&S.batches||[]).forEach(b=>{if(b.sales)b.sales.sort((p,q)=>(p.d||'')<(q.d||'')?-1:(p.d||'')>(q.d||'')?1:0)})};
+function lagetPost(){try{if(window.parent!==window)window.parent.postMessage({laget:localStorage.getItem(K)||JSON.stringify(S)},'*')}catch(e){}}
+const save=()=>{sortSales();try{localStorage.setItem(K,JSON.stringify(S));Object.keys(D).forEach(x=>{if(x.startsWith(V+'|'))delete D[x]});localStorage.setItem(K+'d',JSON.stringify(D));SE=0;LS=new Date().toLocaleTimeString('sv-SE',{hour:'2-digit',minute:'2-digit'})}catch(e){SE=1}lagetPost();stamp()};
+const kr=n=>Math.round(n).toLocaleString('sv-SE')+' kr';
+const qn=n=>String(Math.round(n*1e6)/1e6).replace('.',',');
+const pc=n=>(n*100).toFixed(1).replace('.',',')+' %';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ymd=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');
+const today=()=>ymd(new Date());
+const B=id=>S.batches.find(b=>b.id==id);
+const cl=n=>n<0?'neg':n>0?'pos':'';
+const k=(l,v,n)=>`<div><span>${l}</span><b class="${n===undefined?'':cl(n)}">${v}</b></div>`;
+function st(b){let sold=0,rev=0,paid=0;b.sales.forEach(x=>{sold+=x.q;rev+=x.q*x.p;paid+=x.paid});sold=Math.round(sold*1e6)/1e6;
+const cogs=sold*b.cost,cost=b.costs.reduce((a,x)=>a+x.a,0),base=cogs+cost;
+const lost=lostQ(b);return{sold,lost,rem:Math.round((b.qty-sold-lost)*1e6)/1e6,rev,cogs,cost,base,profit:rev-base,recv:rev-paid}}
+const lostQ=b=>Math.round((b.costs||[]).reduce((a,x)=>a+(x.lost||0),0)*1e6)/1e6;
+const agd=d=>{const n=(Date.now()-new Date(d))/864e5;return n>=28?'ag2':n>=14?'ag1':'ag0'};
+const ag=b=>{if(b.closed)return'';const sold=b.sales.reduce((a,x)=>a+x.q,0)+lostQ(b);if(sold>=b.qty-1e-9)return'';const d=(Date.now()-new Date(b.date))/864e5;return d>=28?'ag2':d>=14?'ag1':'ag0'};
+function go(v){V=v;P=null;CS=null;ES=EC=EP=null;LM='';DELID=null;draw()}
+function draw(){syncClosed();
+$('#nav').innerHTML=`<button class="${V=='rep'?'on':''}" onclick="go('rep')">📊 Rapport</button><button class="${V=='ov'?'on':''}" onclick="go('ov')">📈 Översikt</button><button class="${V=='lag'?'on':''}" onclick="go('lag')">🏬 Lager</button><button class="${V=='old'?'on':''}" onclick="go('old')">🗃️ Gammalt lager</button>`+
+S.batches.map(b=>`<button class="${V==b.id?'on':''}" onclick="go('${b.id}')">${b.closed?'✅':'📦'} ${esc(b.name)}<small class="${ag(b)}">${b.date}</small></button>`).join('')+
+`<button class="${V=='mon'?'on':''}" onclick="go('mon')">💰 Pengar</button><button class="${V=='fxc'?'on':''}" onclick="go('fxc')">💱 Växling</button><button class="${V=='cus'?'on':''}" onclick="go('cus')">👥 Kunder</button><button class="${V=='debt'?'on':''}" onclick="go('debt')">💳 Skulder</button><button class="${V=='priv'?'on':''}" onclick="go('priv')">🤝 Privata skulder</button><button class="${V=='inv'?'on':''}" onclick="go('inv')">💼 Investeringar</button><button class="${V=='gen'?'on':''}" onclick="go('gen')">🧾 Allmänna kostnader</button><button class="${V=='new'?'on':''}" onclick="go('new')">＋ Ny omgång</button><button class="${V=='trash'?'on':''}" onclick="go('trash')">🗑️ Papperskorg</button><button class="${V=='bak'?'on':''}" onclick="go('bak')">💾 Säkerhetskopia</button><div id="ss" class="mu" style="font-size:12px;padding:6px 2px"></div>`;
+$('#main').innerHTML=V=='rep'?rep():V=='new'?nw():V=='bak'?bak():V=='gen'?gen():V=='cus'?cus():V=='mon'?mon():V=='ov'?ov():V=='lag'?lag():V=='trash'?trash():V=='inv'?invv():V=='old'?oldv():V=='debt'?debts():V=='priv'?priv():V=='fxc'?fxcv():V=='prod'?prodv():bv(B(V));
+Object.keys(D).forEach(key=>{if(key.startsWith(V+'|')){const el=document.getElementById(key.slice(V.length+1));if(el)el.value=D[key]}});
+stamp();
+}
+function costTable(arr,id){return `<div class="tw"><table><tr><th>Datum</th><th>Beskrivning</th><th>Belopp</th><th></th></tr>${arr.map((x,i)=>EC&&EC.id==id&&EC.i==i?`<tr><td><input id="ee_d" type="date" value="${x.d}"></td><td><input id="ee_t" value="${esc(x.t)}"></td><td><input id="ee_a" inputmode="decimal" value="${x.a}" style="width:100px"></td><td><button onclick="saveCost('${id}',${i})">Spara</button><button onclick="cancelE()">✕</button></td></tr>`:`<tr><td>${x.d}</td><td>${esc(x.t)}</td><td>${kr(x.a)}</td><td><button title="Ändra" onclick="EC={id:'${id}',i:${i}};clr();draw()">✎</button><button onclick="del('${id}','c',${i})">✕</button></td></tr>`).join('')||'<tr><td colspan="4" class="mu">Inga kostnader</td></tr>'}</table></div>`}
+function costForm(id){return `<div class="card"><b>Ny kostnad</b><div class="row"><input id="cd" type="date" value="${today()}"><input id="ct" placeholder="Beskrivning"><input id="ca" inputmode="decimal" placeholder="Belopp" oninput="fxLine('ca','ccur','cp')">${curSel('ccur','SEK').replace('width:auto','width:auto;font-weight:600').replace('<select ','<select onchange="fxLine(\'ca\',\'ccur\',\'cp\')" ')}<button class="p" onclick="addCost('${id}')">Lägg till</button></div><div id="cp" class="mu" style="font-size:13px;margin-top:4px"></div></div>`}
+function bv(b){const s=st(b);
+return `<h2>${esc(b.name)}</h2><div class="mu">Köpt <b class="${ag(b)}">${b.date}</b> · ${qn(b.qty)} st à ${kr(b.cost)} · Produkt: ${esc(cat(b))}</div>
+<div class="kp">${k('Inköpspris/st',kr(b.cost))}${k('Snittpris såld/st',s.sold?kr(s.rev/s.sold):'–')}${k('Kvar i lager',qn(s.rem)+' st')}${k('Sålda',qn(s.sold)+' st')}${k('Omsättning',kr(s.rev))}${k('Vinst',kr(s.profit),s.profit)}${k('ROI',s.base?pc(s.profit/s.base):'–',s.profit)}${k('Kunder är skyldiga',kr(s.recv),-s.recv)}</div><div class="mu" style="font-size:13px">Vinst = omsättning ${kr(s.rev)} − inköp av sålda ${qn(s.sold)} st (${kr(s.cogs)}) − kostnader ${kr(s.cost)} = <b class="${cl(s.profit)}">${kr(s.profit)}</b></div>
+
+<div class="card"><b>Snabbinmatning av försäljning</b><div class="row"><input id="qi" placeholder="t.ex. 3 bilar 120000 jonas 13 december kredit"><button onpointerdown="micS()" onpointerup="micE()" onpointerleave="micE()">🎤 Håll och prata</button><button onclick="quick()">Tolka</button></div><div id="qo" class="mu" style="margin-top:6px"></div></div>
+<div class="card"><b>Ny försäljning</b><div class="row"><input id="sd" type="date" value="${today()}"><input id="sk" placeholder="Kund"><input id="sq" inputmode="decimal" placeholder="Antal" oninput="upd()" style="flex:0 1 90px"><button onclick="setQ(0.25)">¼</button><button onclick="setQ(0.5)">½</button><button onclick="setQ(0.75)">¾</button><input id="stt" inputmode="decimal" placeholder="Totalt pris" oninput="upd()">${curSel('scur',SCUR).replace('<select ','<select onchange="SCUR=this.value;upd()" title="Valuta" ').replace('width:auto','width:auto;font-weight:600')}<input id="spd" inputmode="decimal" placeholder="Betalt (tomt = allt, 0 = kredit)"><input id="sdu" type="date" title="Förfallodag"><button class="p" onclick="addSale('${b.id}')">Lägg till</button></div>${bankPick(b)}<div id="sh" class="mu" style="font-size:12px;margin-top:4px"></div><div class="mu" style="font-size:12px;margin-top:4px">Skriv antal (eller tryck ¼ ½ ¾) och <b>totalt pris</b> för hela försäljningen. Är inget skrivet i Betalt räknas allt som betalt. Det som inte är betalt hamnar under Skulder. Sista fältet är förfallodag.</div>${LM?`<div class="card" style="margin:8px 0 0;border-color:var(--ok)">✅ ${esc(LM)}</div>`:''}</div>
+<div class="tw"><table><tr><th>Datum</th><th>Kund</th><th>Antal</th><th>Pris/st</th><th>Summa</th><th>Vinst</th><th>Betalt</th><th>Skyldig</th><th>Förfaller</th><th></th></tr>${b.sales.map((x,i)=>{const o=x.q*x.p-x.paid;if(ES&&ES.id==b.id&&ES.i==i)return `<tr><td><input id="ee_d" type="date" value="${x.d}"></td><td><input id="ee_c" value="${esc(x.c||'')}" style="width:90px"></td><td><input id="ee_q" inputmode="decimal" value="${x.q}" style="width:60px"></td><td><input id="ee_p" inputmode="decimal" value="${x.p}" style="width:90px"></td><td colspan="4" class="mu" style="font-size:12px"><input id="ee_t" inputmode="decimal" placeholder="Totalt pris (valfritt)" style="width:130px"> Betalt ändras under Skulder</td><td><input id="ee_u" type="date" value="${x.due||''}"></td><td><button onclick="saveSale('${b.id}',${i})">Spara</button><button onclick="cancelE()">✕</button></td></tr>`;return `<tr><td class="${agd(x.d)}">${x.d}</td><td>${esc(x.c||'–')}</td><td>${qn(x.q)}</td><td>${kr(x.p)}</td><td>${kr(x.q*x.p)}${x.cur?`<div class="mu" style="font-size:11px">${cm(x.oT,x.cur)} à ${String(x.fx).replace('.',',')}</div>`:''}</td><td class="${cl(x.q*(x.p-b.cost))}">${kr(x.q*(x.p-b.cost))}</td><td>${kr(x.paid)}</td><td class="${o>0?(x.due&&x.due<today()?'neg':''):''}">${o>0?kr(o):'–'}</td><td>${x.due||'–'}</td><td><button title="Ändra" onclick="ES={id:'${b.id}',i:${i}};clr();draw()">✎</button><button onclick="del('${b.id}','s',${i})">✕</button></td></tr>`}).join('')||'<tr><td colspan="10" class="mu">Inga försäljningar än</td></tr>'}${b.sales.length?`<tr><td colspan="4"><b>Totalt</b></td><td><b>${kr(b.sales.reduce((t,x)=>t+x.q*x.p,0))}</b></td><td class="${cl(b.sales.reduce((t,x)=>t+x.q*(x.p-b.cost),0))}"><b>${kr(b.sales.reduce((t,x)=>t+x.q*(x.p-b.cost),0))}</b></td><td colspan="4" class="mu" style="font-size:12px">Vinst = (pris/st − inköpspris/st) × antal</td></tr>`:''}</table></div>
+<div class="card"><b>Förlorat / svinn</b><div class="mu" style="font-size:12px">Markera varor som förlorade, trasiga eller stulna. De tas bort från lagret och inköpspriset räknas som kostnad. Ångra genom att ta bort raden under Kostnader.</div><div class="row"><input id="ld" type="date" value="${today()}" title="Datum"><input id="lq" inputmode="decimal" placeholder="Antal" style="flex:0 1 90px" oninput="lostPrev(${b.cost})"><button onclick="$('#lq').value=0.25;lostPrev(${b.cost})">¼</button><button onclick="$('#lq').value=0.5;lostPrev(${b.cost})">½</button><button onclick="$('#lq').value=0.75;lostPrev(${b.cost})">¾</button><button onclick="$('#lq').value='${st(b).rem}';lostPrev(${b.cost})">Allt kvar (${qn(st(b).rem)})</button><input id="lt" placeholder="Anledning, t.ex. trasig"><button class="p" onclick="addLost('${b.id}')">Markera som förlorat</button></div><div id="lp" class="mu" style="font-size:12px"></div></div>
+${costForm(b.id)}${costTable(b.costs,b.id)}
+<div class="card"><b>Anteckningar</b><textarea id="nt" placeholder="Skriv eller håll in mikrofonen och prata" style="height:70px;margin-top:8px"></textarea><div class="row"><button onpointerdown="micT('nt')" onpointerup="micE()" onpointerleave="micE()">🎤 Håll och prata</button><button class="p" onclick="addNote('${b.id}')">Spara anteckning</button></div>${(b.notes||[]).map((x,i)=>`<div style="border-top:1px solid var(--ln);padding:8px 0"><span class="mu">${x.d}</span><button onclick="del('${b.id}','n',${i})" style="float:right;background:none;border:0;color:var(--mu);cursor:pointer">✕</button><div>${esc(x.t)}</div></div>`).join('')}</div>
+<div class="card"><b>Ändra omgång</b><div class="mu" style="font-size:12px">Namn, antal, inköpspris per st, produkt, inköpsdatum</div><div class="row"><input id="en" value="${esc(b.name)}"><input id="eq" inputmode="decimal" value="${b.qty}"><input id="ec" inputmode="decimal" value="${b.cost}"><input id="ep" value="${esc(b.cat||'')}" placeholder="Produkt (${esc(cat(b))})"><input id="ed" type="date" value="${b.date}" title="Inköpsdatum"><button class="p" onclick="editB('${b.id}')">Spara</button></div></div>
+${bsum(b)}<div class="row"><button onclick="rm('${b.id}')">${DELID==b.id?'⚠ Tryck igen för att ta bort':'Ta bort omgången'}</button></div>`}
+let GE=null,GD=null;
+function oldv(){const O=S.old=S.old||[],tq=O.reduce((a,x)=>a+(+x.q||0),0),tv=O.reduce((a,x)=>a+(+x.q||0)*(+x.v||0),0),hasV=O.some(x=>x.v>0);
+return `<h2>Gammalt lager</h2><div class="mu">Varor från förr som du vill hålla koll på. Räknas inte in i statistik, rapporter, lager eller översikt.</div>
+<div class="kp">${k('Poster',O.length)}${k('Antal totalt',qn(tq)+' st')}${hasV?k('Uppskattat värde',kr(tv)):''}</div>
+<div class="card"><b>Lägg till</b><div class="row"><input id="o_n" placeholder="Vad, t.ex. Klockor"><input id="o_q" inputmode="decimal" placeholder="Antal" style="flex:0 1 90px"><input id="o_v" inputmode="decimal" placeholder="Värde/st (valfritt)"><input id="o_d" type="date" value="${today()}" title="Datum"><input id="o_t" placeholder="Anteckning (valfritt)"><button class="p" onclick="addOld()">Lägg till</button></div></div>
+<div class="tw"><table><tr><th>Vad</th><th>Antal</th><th>Värde/st</th><th>Totalt</th><th>Datum</th><th>Anteckning</th><th></th></tr>${O.map((x,i)=>GE===i?`<tr><td><input id="oe_n" value="${esc(x.n)}" style="width:120px"></td><td><input id="oe_q" inputmode="decimal" value="${x.q}" style="width:70px"></td><td><input id="oe_v" inputmode="decimal" value="${x.v||''}" style="width:90px"></td><td></td><td><input id="oe_d" type="date" value="${x.d||''}"></td><td><input id="oe_t" value="${esc(x.t||'')}" style="width:140px"></td><td style="white-space:nowrap"><button onclick="saveOld(${i})">Spara</button><button onclick="GE=null;draw()">✕</button></td></tr>`:`<tr><td>${esc(x.n)}</td><td style="white-space:nowrap"><button title="En mindre" onclick="stepOld(${i},-1)">−</button> <b>${qn(x.q)}</b> <button title="En till" onclick="stepOld(${i},1)">+</button></td><td>${x.v?kr(x.v):'–'}</td><td>${x.v?kr(x.v*x.q):'–'}</td><td class="${x.d?agd(x.d):''}">${x.d||'–'}</td><td class="mu" style="font-size:13px">${esc(x.t||'')}</td><td style="white-space:nowrap"><button title="Ändra" onclick="GE=${i};GD=null;draw()">✎</button><button onclick="delOld(${i})">${GD===i?'⚠ Tryck igen':'✕'}</button></td></tr>`).join('')||'<tr><td colspan="7" class="mu">Inget gammalt lager än. Lägg till ovan.</td></tr>'}</table></div>
+<div class="mu" style="font-size:12px;margin-top:8px">Tryck − eller + för att ändra antal snabbt, eller ✎ för att ändra allt. Datumet blir grönt, orange eller rött efter ålder.</div>`}
+function addOld(){const n=$('#o_n').value.trim(),q=num($('#o_q').value);if(!n||!(q>0))return;(S.old=S.old||[]).push({id:'g'+Date.now(),n,q,v:num($('#o_v').value)||0,d:$('#o_d').value||today(),t:$('#o_t').value.trim()});save();draw()}
+function saveOld(i){const x=S.old[i];if(!x)return;const n=$('#oe_n').value.trim(),q=num($('#oe_q').value);if(n)x.n=n;if(q>=0)x.q=q;x.v=num($('#oe_v').value)||0;x.d=$('#oe_d').value||x.d;x.t=$('#oe_t').value.trim();GE=null;save();draw()}
+function stepOld(i,d){const x=S.old[i];if(!x)return;x.q=Math.max(0,Math.round((x.q+d)*1e6)/1e6);save();draw()}
+function delOld(i){if(GD!==i){GD=i;draw();return}S.old.splice(i,1);GD=null;GE=null;save();draw()}
+let IVE=null,IVD=null,IVM='kredit',IVSE=null;
+const ivLS=x=>{const b=x.bid&&B(x.bid);return b?b.sales:[]};
+const ivQ=x=>(x.rets||[]).reduce((a,r)=>a+(+r.q||0),0)+ivLS(x).reduce((a,y)=>a+(+y.q||0),0);
+function ivSaleForm(i,x){const b=B(x.bid),P='iv'+i+'_',L=b.sales.map((y,j)=>({y,j})).sort((p,q)=>(p.y.d||'')<(q.y.d||'')?1:-1);
+ return `<div class="card" style="margin:6px 0;border-left:4px solid var(--ok)"><div class="row" style="margin:0;align-items:center"><b style="flex:1">Ny försäljning</b><a href="#" onclick="go('${b.id}');return false" style="font-size:13px">Sparas i 📦 ${esc(b.name)} ›</a></div>
+ <div class="row"><input id="${P}sd" type="date" value="${today()}"><input id="${P}sk" placeholder="Kund"><input id="${P}sq" inputmode="decimal" placeholder="Antal" style="flex:0 1 90px"><input id="${P}stt" inputmode="decimal" placeholder="Totalt pris" oninput="fxLine('${P}stt','${P}scur','${P}sp')">${curSel(P+'scur','SEK').replace('width:auto','width:auto;font-weight:600').replace('<select ',`<select onchange="fxLine('${P}stt','${P}scur','${P}sp')" `)}<input id="${P}spd" inputmode="decimal" placeholder="Betalt (tomt = allt, 0 = kredit)"><input id="${P}sdu" type="date" title="Förfallodag"><button class="p" onclick="addSale('${b.id}','${P}')">Lägg till</button></div><div id="${P}sp" class="mu" style="font-size:13px;margin-top:4px"></div>${bankPick(b)}
+ ${L.length?`<div class="tw"><table><tr><th>Datum</th><th>Kund</th><th>Antal</th><th>Summa</th><th>Betalt</th><th>Skyldig</th><th></th></tr>${L.slice(0,10).map(({y,j})=>IVSE===b.id+':'+j?`<tr><td><input id="ee_d" type="date" value="${y.d}"></td><td><input id="ee_c" value="${esc(y.c||'')}" style="width:100px"></td><td><input id="ee_q" inputmode="decimal" value="${y.q}" style="width:60px"><input id="ee_p" type="hidden" value="${y.p}"></td><td><input id="ee_t" inputmode="decimal" value="${Math.round(y.q*y.p*100)/100}" style="width:110px" title="Totalt pris i kr"></td><td class="mu" style="font-size:12px">${kr(y.paid)}</td><td><input id="ee_u" type="date" value="${y.due||''}" title="Förfallodag"></td><td style="white-space:nowrap"><button class="p" onclick="IVSE=null;saveSale('${b.id}',${j})">Spara</button><button onclick="IVSE=null;draw()">✕</button></td></tr>`:`<tr><td>${y.d}</td><td>${esc(y.c||'–')}</td><td>${qn(y.q)}</td><td>${kr(y.q*y.p)}${y.cur?`<div class="mu" style="font-size:11px">${cm(y.oT,y.cur)}</div>`:''}</td><td class="pos">${kr(y.paid)}</td><td class="${y.q*y.p-y.paid>0.005?'neg':''}">${y.q*y.p-y.paid>0.005?kr(y.q*y.p-y.paid):'–'}</td><td style="white-space:nowrap"><button title="Ändra" onclick="IVSE='${b.id}:${j}';draw()">✎</button><button title="Ta bort" onclick="if(DELID==='v${b.id}${j}'){DELID=null;del('${b.id}','s',${j})}else{DELID='v${b.id}${j}';draw()}">${DELID==='v'+b.id+j?'⚠ Tryck igen':'✕'}</button></td></tr>`).join('')}</table></div>${L.length>10?`<div class="mu" style="font-size:12px">Visar de 10 senaste. Alla finns under produkten.</div>`:''}`:'<div class="mu" style="font-size:13px">Inga försäljningar än.</div>'}</div>`}
+const ivBack=x=>(x.rets||[]).reduce((a,r)=>a+(+r.a||0),0)+noteSum(x.nt||'')+(x.bid&&B(x.bid)?B(x.bid).sales.reduce((a,y)=>a+(+y.paid||0),0):0);
+function invv(){const I=S.inv=S.inv||[],ti=I.reduce((a,x)=>a+(+x.a||0),0),tb=I.reduce((a,x)=>a+ivBack(x),0),left=I.reduce((a,x)=>a+Math.max(0,x.a-ivBack(x)),0),gain=I.reduce((a,x)=>a+Math.max(0,ivBack(x)-x.a),0);
+return `<h2>Investeringar</h2><div class="mu">Skriv in vad du har investerat och vad du får tillbaka. Då ser du hur mycket som är kvar innan investeringen har betalat sig. Räknas inte in i statistiken.</div>
+${I.length?`<div class="kp">${k('Investerat totalt',kr(ti))}${k('Fått tillbaka',kr(tb),tb)}${k('Kvar att få tillbaka',kr(left),left>0?-1:0)}${gain>0?k('Vinst',kr(gain),gain):''}${supTot()>0?k('Skyldig leverantörer',kr(supTot()),-1):''}</div>`:''}
+<div class="card"><b>Ny investering</b><div class="row"><input id="iv_n" placeholder="Vad, t.ex. Affär med Erik"><input id="iv_s" placeholder="Leverantör (krävs), t.ex. Auto GmbH" oninput="this.style.borderColor=''"><input id="iv_a" inputmode="decimal" placeholder="Belopp, t.ex. 100000" oninput="ivNPrev()">${curSel('iv_c','SEK').replace('<select ','<select onchange="ivNPrev()" title="Valuta" ').replace('width:auto','width:auto;font-weight:600')}<input id="iv_q" inputmode="decimal" placeholder="Antal (valfritt)" style="flex:0 1 110px" oninput="ivNPrev()"><input id="iv_u" placeholder="Enhet, t.ex. bilar" style="flex:0 1 130px"><input id="iv_d" type="date" value="${today()}" title="Datum"><input id="iv_t" placeholder="Anteckning (valfritt)"></div>
+<div class="row" style="align-items:center"><label style="display:flex;gap:6px;align-items:center;flex:none"><input type="checkbox" id="iv_fx" style="width:auto;flex:none" onchange="ivNPrev()"${S.feeOn?' checked':''}>Växlingsavgift</label><input id="iv_fee" inputmode="decimal" value="${String(S.fee??14).replace('.',',')}" style="width:60px;flex:0 0 auto" oninput="ivNPrev()"><span>%</span>
+<span class="mu" style="font-size:13px;margin-left:8px">Produkt:</span><select id="iv_b" style="flex:0 1 220px">${ivBOpts('new')}</select></div>
+<div class="row" style="align-items:center"><span class="mu" style="font-size:13px">Leverantören:</span>
+<label style="display:flex;gap:6px;align-items:center;flex:none;padding:6px 10px;border:1px solid var(--ln);border-radius:8px"><input type="radio" name="iv_m" value="kredit" style="width:auto;flex:none" ${IVM!=='pay'?'checked':''} onchange="IVM='kredit';ivMode()">Kredit (skuld)</label>
+<label style="display:flex;gap:6px;align-items:center;flex:none;padding:6px 10px;border:1px solid var(--ln);border-radius:8px"><input type="radio" name="iv_m" value="pay" style="width:auto;flex:none" ${IVM==='pay'?'checked':''} onchange="IVM='pay';ivMode()">Betala nu</label>
+<input id="iv_pd" class="ivpay" inputmode="decimal" placeholder="Betalt nu (tomt = allt)" style="flex:0 1 200px;${IVM==='pay'?'':'display:none'}" oninput="ivNPrev()"></div>
+<div class="ivpay" style="${IVM==='pay'?'':'display:none'}">${bankPick()}</div>
+<div id="iv_p" class="mu" style="margin:4px 0"></div><div class="row"><button class="p" onclick="addInv()">Lägg till</button></div></div>
+${I.map((x,i)=>{const b=ivBack(x),l=x.a-b,pc2=x.a?Math.min(100,b/x.a*100):0,R=(x.rets||[]).map((r,j)=>({r,j})).sort((p,q)=>(p.r.d||'')<(q.r.d||'')?1:-1);
+return `<div class="card">${IVE===i?`<div class="row" style="margin:0"><input id="ie_n" value="${esc(x.n)}"><input id="ie_a" inputmode="decimal" value="${x.fxi?x.fxi.orig:x.a}" title="Belopp">${curSel('ie_c',x.fxi?x.fxi.cur:'SEK').replace('width:auto','width:auto;font-weight:600')}<span class="mu" style="font-size:12px;align-self:center">kurs</span><input id="ie_r" inputmode="decimal" value="${x.fxi&&x.fxi.cur!=='SEK'?String(fxr(x.fxi.cur)).replace('.',','):''}" placeholder="dagens" title="Kurs (tomt = dagens kurs)" style="flex:0 1 80px"><label style="display:flex;gap:4px;align-items:center;flex:none"><input type="checkbox" id="ie_fx" style="width:auto;flex:none" ${x.fxi&&x.fxi.fee?'checked':''}>avgift</label><input id="ie_fee" inputmode="decimal" value="${String(x.fxi&&x.fxi.fee?x.fxi.fee:(S.fee??14)).replace('.',',')}" style="width:55px;flex:0 0 auto"><span style="align-self:center">%</span><input id="ie_q" inputmode="decimal" value="${x.q||''}" placeholder="Antal" style="flex:0 1 90px"><input id="ie_u" value="${esc(x.u||'')}" placeholder="Enhet, t.ex. bilar" style="flex:0 1 120px"><input id="ie_d" type="date" value="${x.d||''}"><input id="ie_t" value="${esc(x.t||'')}" placeholder="Anteckning"><select id="ie_b" style="flex:0 1 200px">${ivBOpts(x.bid||'',1)}</select><button class="p" onclick="saveInv(${i})">Spara</button><button onclick="IVE=null;draw()">✕</button></div>`:`<div class="row" style="margin:0;align-items:center"><b style="flex:1;font-size:17px">${esc(x.n)}</b><span class="mu" style="font-size:13px">${x.d||''}</span><button title="Ändra" onclick="IVE=${i};IVD=null;draw()">✎</button><button onclick="delInv(${i})">${IVD==='i'+i?'⚠ Tryck igen':'✕'}</button></div>${x.q?`<div style="font-size:14px;margin-top:2px">${qn(x.q)} ${esc(x.u||'st')} · ${kr(x.a/x.q)}/st</div>`:''}${x.t?`<div class="mu" style="font-size:13px">${esc(x.t)}</div>`:''}${x.fxi?`<div class="mu" style="font-size:13px">${fxiTxt(x.fxi,x.a)}${x.fxi.cur!=='SEK'&&Math.abs(x.fxi.rate-fxr(x.fxi.cur))>1e-6?` <button onclick="ivRate(${i})" style="margin-left:6px;padding:3px 8px;font-size:12px">↻ Använd kursen ${String(fxr(x.fxi.cur)).replace('.',',')} från Växling</button>`:''}</div>`:''}${x.bid&&B(x.bid)?`<div style="font-size:14px;margin-top:4px">📦 Kopplad till produkt: <a href="#" onclick="go('${x.bid}');return false"><b>${esc(B(x.bid).name)}</b> ›</a></div>`:''}`}
+<div class="kp">${k('Investerat',kr(x.a))}${k('Fått tillbaka',kr(b),b)}${l>0?k('Kvar',kr(l),-1):k('Vinst',kr(-l),-l)}${k('Tillbaka',(x.a?Math.round(b/x.a*100):0)+' %',b>=x.a?1:0)}${x.q?k('Avklarat',qn(ivQ(x))+' av '+qn(x.q)+' '+esc(x.u||'st'))+k('Kvar att sälja',qn(Math.max(0,x.q-ivQ(x)))+' '+esc(x.u||'st')):''}</div>
+<div style="height:10px;border-radius:5px;background:rgba(127,127,127,.18);overflow:hidden;margin:4px 0 10px"><div style="height:100%;width:${pc2}%;background:${b>=x.a?'var(--ok)':'var(--ac)'}"></div></div>
+${x.bid&&B(x.bid)?ivSaleForm(i,x):`<div class="row"><input id="ir_d${i}" type="date" value="${today()}" title="Datum"><input id="ir_a${i}" inputmode="decimal" placeholder="Belopp tillbaka">${x.q?`<input id="ir_q${i}" inputmode="decimal" placeholder="Antal ${esc(x.u||'st')} (valfritt)" style="flex:0 1 150px">`:''}<input id="ir_f${i}" placeholder="Från vem (valfritt)"><input id="ir_t${i}" placeholder="Anteckning (valfritt)"><button class="p" onclick="addRet(${i})">Registrera</button></div>`}
+${R.length?`<div class="tw"><table><tr><th>Datum</th><th>Från</th>${x.q?'<th>Antal</th>':''}<th>Anteckning</th><th>Belopp</th><th></th></tr>${R.map(({r,j})=>`<tr><td>${r.d||'–'}</td><td>${esc(r.f||'–')}</td>${x.q?`<td>${r.q?qn(r.q)+' '+esc(x.u||'st'):'–'}</td>`:''}<td class="mu" style="font-size:13px">${esc(r.t||'')}</td><td class="pos">${kr(r.a)}</td><td><button onclick="delRet(${i},${j})">${IVD==='r'+i+'_'+j?'⚠ Tryck igen':'✕'}</button></td></tr>`).join('')}</table></div>`:(x.bid&&B(x.bid)?'':'<div class="mu" style="font-size:13px">Inget registrerat tillbaka än.</div>')}
+${supBox('i',x.id)}<div style="margin-top:10px"><textarea id="in_t${i}" placeholder="Anteckning. Rader som börjar med + eller − räknas in i Fått tillbaka, t.ex. +5000 Jonas eller −2000 frakt" style="height:64px" oninput="ivPrev(${i})">${esc(x.nt||'')}</textarea><div class="row"><button onpointerdown="micT('in_t${i}')" onpointerup="micE()" onpointerleave="micE()">🎤 Håll och prata</button><button class="p" onclick="saveInvNote(${i})">Spara</button><span id="ip${i}" style="align-self:center;font-size:13px">${noteSum(x.nt||'')?`<span class="mu">Från anteckningen: </span><span class="${cl(noteSum(x.nt||''))}">${noteSum(x.nt||'')>0?'+':''}${kr(noteSum(x.nt||''))}</span>`:''}</span></div></div></div>`}).join('')||'<div class="mu">Inga investeringar än. Lägg till en ovan.</div>'}`}
+function ivPrev(i){const x=S.inv[i],el=$('#ip'+i);if(!x||!el)return;const now=noteSum($('#in_t'+i).value),d=now-noteSum(x.nt||'');
+ el.innerHTML=Math.abs(d)<0.005?(now?`<span class="mu">Från anteckningen: </span><span class="${cl(now)}">${now>0?'+':''}${kr(now)}</span>`:''):`<span class="${cl(d)}">${d>0?'+':''}${kr(d)}</span> <span class="mu">→ fått tillbaka blir ${kr(ivBack(x)+d)} när du sparar</span>`}
+function saveInvNote(i){const x=S.inv[i];if(!x)return;x.nt=$('#in_t'+i).value.trim();save();draw()}
+function ivMode(){document.querySelectorAll('.ivpay').forEach(e=>e.style.display=IVM==='pay'?'':'none')}
+function ivNCalc(){const o=num($('#iv_a').value),cur=$('#iv_c').value,on=$('#iv_fx').checked,fee=on?num($('#iv_fee').value)||0:0,r=fxr(cur),base=o*r;return{o,cur,on,fee,r,base,tot:base*feeF(fee),q:num($('#iv_q').value)||0}}
+function ivNPrev(){const el=$('#iv_p');if(!el)return;const x=ivNCalc();if(!(x.o>0)){el.innerHTML='';return}
+ el.innerHTML=`I kronor: <b>${kr(x.tot)}</b>${x.q?' · per st <b>'+kr(x.tot/x.q)+'</b>':''}${x.cur!=='SEK'||x.on?'<br><span style="font-size:12px">'+fxiTxt({cur:x.cur,orig:x.o,rate:x.r,fee:x.fee},x.tot)+'</span>':''}`}
+function ivBOpts(sel,edit){return `<option value=""${!sel?' selected':''}>${edit?'Ingen koppling':'Ingen produkt'}</option>${edit?'':`<option value="new"${sel==='new'?' selected':''}>＋ Skapa ny produkt</option>`}${S.batches.map(b=>`<option value="${b.id}"${sel===b.id?' selected':''}>${esc(b.name)}</option>`).join('')}`}
+function fxLine(ai,ci,oi){const o=$('#'+oi);if(!o)return;const a=num(($('#'+ai)||{}).value),c=($('#'+ci)||{}).value||'SEK';if(c==='SEK'){o.innerHTML='';return}const r=fxr(c),F=(S.fx||{})[c];o.innerHTML=`Kurs: <b>1 ${c} = ${String(r).replace('.',',')} kr</b> <span style="font-size:11px">(${F?esc(F.src):'ungefärlig'})</span>`+(a>0?` · ${cm(a,c)} × ${String(r).replace('.',',')} = <b>${kr(a*r)}</b>`:'')}
+const fxiTxt=(f,tot)=>(f.cur!=='SEK'?cm(f.orig,f.cur)+' × '+String(f.rate).replace('.',',')+' kr':kr(f.orig))+(f.fee?' + '+String(f.fee).replace('.',',')+' % växlingsavgift':'')+' = '+kr(tot);
+function addInv(){const n=$('#iv_n').value.trim(),sn=$('#iv_s').value.trim(),x=ivNCalc();if(!n||!(x.o>0))return;if(!sn){const e=$('#iv_s');e.style.borderColor='var(--bad)';e.focus();$('#iv_p').innerHTML='<span class="neg"><b>Skriv leverantörens namn.</b> Investeringen blir en skuld till leverantören.</span>';return}S.feeOn=x.on;if(x.on)S.fee=x.fee;
+ const a=Math.round(x.tot*100)/100,d=$('#iv_d').value||today(),u=$('#iv_u').value.trim();let bid=$('#iv_b').value;
+ let po=0,psek=0;if(IVM==='pay'){const v=$('#iv_pd')?$('#iv_pd').value.trim():'';po=v===''?x.o:Math.min(x.o,num(v)||0);psek=Math.round(po*x.r*feeF(x.fee)*100)/100;if(po>0&&!needBk(psek))return}
+ if(bid==='new'){if(!(x.q>0)){$('#iv_p').innerHTML='<span class="neg">Skriv antal för att skapa en produkt.</span>';return}bid='b'+Date.now();S.batches.push({id:bid,name:n,date:d,qty:x.q,cost:Math.round(a/x.q*100)/100,cat:u,sales:[],costs:[]})}
+ const iv={id:'i'+Date.now(),n,a,q:x.q,u,d,t:$('#iv_t').value.trim(),rets:[],bid:bid||'',sup:{n:sn,cur:x.cur,inv:[{d,a:x.o,t:'Investering: '+n}],pays:[]}};if(x.cur!=='SEK'||x.on)iv.fxi={cur:x.cur,orig:x.o,rate:x.r,fee:x.fee};
+ if(po>0){const bk=(S.bank||[]).find(z=>z.id===S.payBank);bnInit(bk);bk.t=((bk.t||'').trim()?(bk.t||'').trim()+'\n':'')+'−'+psek+' kr · '+sn+' · '+n+(x.cur!=='SEK'?' · '+cm(po,x.cur)+' à '+String(x.r).replace('.',','):'')+(x.fee?' ×100/'+(100-x.fee):'')+' · '+d;bk.a=Math.round((bk.a-psek)*100)/100;bk.ns=Math.round((bk.ns-psek)*100)/100;bk.d=today();iv.sup.pays.push({d,a:po,sek:psek,bk:bk.id,t:'Betalt vid köp'})}
+ (S.inv=S.inv||[]).push(iv);save();draw()}
+function ivRate(i){const x=S.inv[i];if(!x||!x.fxi)return;const r=fxr(x.fxi.cur);x.fxi.rate=r;x.a=Math.round(x.fxi.orig*r*feeF(x.fxi.fee||0)*100)/100;const b=x.bid&&B(x.bid);if(b&&x.q>0)b.cost=Math.round(x.a/x.q*100)/100;save();draw()}
+function saveInv(i){const x=S.inv[i];if(!x)return;const n=$('#ie_n').value.trim(),o=num($('#ie_a').value),cur=$('#ie_c').value,r=cur==='SEK'?1:(num($('#ie_r').value)||fxr(cur)),fee=$('#ie_fx').checked?num($('#ie_fee').value)||0:0;if(n)x.n=n;
+ if(o>0){const R=v=>Math.round(v*100)/100;x.a=R(o*r*feeF(fee));x.fxi=cur!=='SEK'||fee?{cur,orig:o,rate:r,fee}:undefined;if(!x.fxi)delete x.fxi;
+  if(x.sup){const p=x.sup,old=p.cur||'SEK';if(old!==cur){const k=fxr(old)/fxr(cur);(p.pays||[]).forEach(y=>y.a=R(y.a*k));(p.inv||[]).forEach(y=>{if(!/^Investering:/.test(y.t||''))y.a=R(y.a*k)});p.cur=cur}(p.inv||[]).forEach(y=>{if(/^Investering:/.test(y.t||''))y.a=o})}}x.q=num($('#ie_q').value)||0;x.u=$('#ie_u').value.trim();x.d=$('#ie_d').value||x.d;x.t=$('#ie_t').value.trim();x.bid=$('#ie_b').value||'';{const b=x.bid&&B(x.bid);if(b&&x.q>0)b.cost=Math.round(x.a/x.q*100)/100}IVE=null;save();draw()}
+function addRet(i){const x=S.inv[i];if(!x)return;const a=num($('#ir_a'+i).value);if(!(a>0))return;(x.rets=x.rets||[]).push({d:$('#ir_d'+i).value||today(),a,q:($('#ir_q'+i)?num($('#ir_q'+i).value):0)||0,f:$('#ir_f'+i).value.trim(),t:$('#ir_t'+i).value.trim()});save();draw()}
+function delRet(i,j){const id='r'+i+'_'+j;if(IVD!==id){IVD=id;draw();return}S.inv[i].rets.splice(j,1);IVD=null;save();draw()}
+function delInv(i){const id='i'+i;if(IVD!==id){IVD=id;draw();return}S.inv.splice(i,1);IVD=null;IVE=null;save();draw()}
+function gen(){return `<h2>Allmänna kostnader</h2><div class="mu">Kostnader som inte hör till en enskild omgång, till exempel hyra.</div>${costForm('gen')}${costTable(S.gen,'gen')}`}
+const curRep=()=>RP==='all'?null:S.reps.find(r=>r.id==RP);
+const inRep=b=>{const r=curRep();return !r||r.cats.includes(cat(b))};
+function rtabs(){const t=(id,n)=>`<button class="${RP==id?'p':''}" onclick="RP='${id}';RE=0;draw()">${esc(n)}</button>`,r=curRep();
+return `<div class="row" style="margin:0 0 8px">${t('all','Alla produkter')}${S.reps.map(x=>t(x.id,x.name)).join('')}<button onclick="newRep()">＋ Ny rapport</button>${r?`<button onclick="RE=${RE?0:1};draw()">✎ Ändra</button>`:''}</div>${r&&RE?repEd(r):''}${r&&!RE?`<div class="mu" style="font-size:12px;margin-bottom:6px">Visar: ${r.cats.length?r.cats.map(esc).join(', '):'inga produkter valda än (tryck Ändra)'}. Allmänna kostnader visas bara under Alla produkter.</div>`:''}`}
+function repEd(r){const cs=[...new Set(S.batches.map(cat))].sort();
+return `<div class="card"><b>Ändra rapport</b><div class="row"><input id="rn" value="${esc(r.name)}"></div><div class="mu" style="font-size:12px">Välj vilka produkter som ska ingå:</div><div class="row">${cs.map(c=>`<label style="display:flex;gap:6px;align-items:center"><input type="checkbox" class="rc" style="width:auto;flex:none" value="${esc(c)}"${r.cats.includes(c)?' checked':''}> ${esc(c)}</label>`).join('')||'<span class="mu">Inga produkter än</span>'}</div><div class="row"><button class="p" onclick="saveRep()">Spara</button><button onclick="RE=0;draw()">Avbryt</button><button onclick="delRep()">${DELID==='r'+r.id?'⚠ Tryck igen':'Ta bort rapporten'}</button></div></div>`}
+function newRep(){const r={id:'r'+Date.now(),name:'Rapport '+String.fromCharCode(65+S.reps.length%26),cats:[]};S.reps.push(r);RP=r.id;RE=1;save();draw()}
+function saveRep(){const r=curRep();if(!r)return;r.name=$('#rn').value.trim()||r.name;r.cats=[...document.querySelectorAll('.rc')].filter(x=>x.checked).map(x=>x.value);RE=0;save();draw()}
+function delRep(){const r=curRep();if(!r)return;if(DELID!=='r'+r.id){DELID='r'+r.id;draw();return}DELID=null;S.reps=S.reps.filter(x=>x.id!=r.id);RP='all';RE=0;save();draw()}
+const curLag=()=>LP==='all'?null:S.lagers.find(r=>r.id==LP);
+const inLag=b=>{const r=curLag();return !r||r.cats.includes(cat(b))};
+function ltabs(){const t=(id,n)=>`<button class="${LP==id?'p':''}" onclick="LP='${id}';LE=0;draw()">${esc(n)}</button>`,r=curLag();
+return `<div class="row" style="margin:0 0 8px">${t('all','Allt lager')}${S.lagers.map(x=>t(x.id,x.name)).join('')}<button onclick="newLag()">＋ Nytt lager</button>${r?`<button onclick="LE=${LE?0:1};draw()">✎ Ändra</button>`:''}</div>${r&&LE?lagEd(r):''}${r&&!LE?`<div class="mu" style="font-size:12px;margin-bottom:6px">Visar: ${r.cats.length?r.cats.map(esc).join(', '):'inga produkter valda än (tryck Ändra)'}</div>`:''}`}
+function lagEd(r){const cs=[...new Set(S.batches.map(cat))].sort();
+return `<div class="card"><b>Ändra lager</b><div class="row"><input id="ln" value="${esc(r.name)}"></div><div class="mu" style="font-size:12px">Välj vilka produkter som ska ligga i lagret:</div><div class="row">${cs.map(c=>`<label style="display:flex;gap:6px;align-items:center"><input type="checkbox" class="lc" style="width:auto;flex:none" value="${esc(c)}"${r.cats.includes(c)?' checked':''}> ${esc(c)}</label>`).join('')||'<span class="mu">Inga produkter än</span>'}</div><div class="row"><button class="p" onclick="saveLag()">Spara</button><button onclick="LE=0;draw()">Avbryt</button><button onclick="delLag()">${DELID==='l'+r.id?'⚠ Tryck igen':'Ta bort lagret'}</button></div></div>`}
+function newLag(){const r={id:'l'+Date.now(),name:'Lager '+String.fromCharCode(65+S.lagers.length%26),cats:[]};S.lagers.push(r);LP=r.id;LE=1;save();draw()}
+function saveLag(){const r=curLag();if(!r)return;r.name=$('#ln').value.trim()||r.name;r.cats=[...document.querySelectorAll('.lc')].filter(x=>x.checked).map(x=>x.value);LE=0;save();draw()}
+function delLag(){const r=curLag();if(!r)return;if(DELID!=='l'+r.id){DELID='l'+r.id;draw();return}DELID=null;S.lagers=S.lagers.filter(x=>x.id!=r.id);LP='all';LE=0;save();draw()}
+function lag(){const all=S.batches.filter(inLag);
+const R=all.map(b=>{const s=st(b),rem=Math.max(0,s.rem);return{b,s,cat:cat(b),rem,val:rem*b.cost,exp:s.sold>0?rem*s.rev/s.sold:0,age:Math.max(0,Math.floor((Date.now()-new Date(b.date))/864e5))}}).filter(r=>r.rem>1e-9);
+const G={};R.forEach(r=>(G[r.cat]=G[r.cat]||[]).push(r));
+const sum=a=>a.reduce((o,r)=>{o.q+=r.rem;o.v+=r.val;o.e+=r.exp;o.a=Math.max(o.a,r.age);o.n++;return o},{q:0,v:0,e:0,a:0,n:0});
+const T=sum(R),row=(nm,o,extra,age,cls,bold)=>`<tr${bold?' style="font-weight:600"':''}><td>${nm}</td><td>${qn(o.q)} st</td><td>${kr(o.v)}</td><td>${extra}</td><td class="${cls||''}">${age} d</td></tr>`;
+const body=Object.keys(G).sort().map(n=>{const a=G[n],o=sum(a);
+if(a.length===1){const r=a[0];return row(esc(n)+' <span class="mu" style="font-weight:400">· '+esc(r.b.name)+'</span>',o,kr(r.b.cost),r.age,agd(r.b.date),1)}
+return row(esc(n),o,o.n+' omgångar',o.a,agd(a.reduce((m,r)=>r.b.date<m?r.b.date:m,'9999')),1)+a.map(r=>row('&nbsp;&nbsp;↳ '+esc(r.b.name),{q:r.rem,v:r.val},kr(r.b.cost),r.age,agd(r.b.date),0)).join('')}).join('');
+const gone=all.length-R.length,pot=R.filter(r=>r.exp>0).reduce((a,r)=>a+r.exp-r.val,0);
+return `<h2>Lager</h2><div class="mu">Det du har kvar att sälja: köpt antal minus sålt antal. Det uppdateras av sig självt när du lägger in försäljningar.</div>${ltabs()}
+<div class="kp">${k('Antal i lager',qn(T.q)+' st')}${k('Lagervärde (inköpspris)',kr(T.v))}${k('Uppskattat säljvärde',T.e?kr(T.e):'–')}${k('Möjlig vinst',T.e?kr(pot):'–',T.e?pot:undefined)}${k('Äldsta vara',R.length?T.a+' dagar':'–')}</div>
+<div class="tw"><table><tr><th>Produkt / omgång</th><th>Kvar</th><th>Lagervärde</th><th>Inköpspris/st</th><th>Ålder</th></tr>${body||'<tr><td colspan="5" class="mu">Inget kvar i lager</td></tr>'}<tr style="font-weight:600"><td>Totalt</td><td>${qn(T.q)} st</td><td>${kr(T.v)}</td><td></td><td>${R.length?T.a+' d':'–'}</td></tr></table></div>
+<div class="mu" style="font-size:12px;margin-top:8px">Ålder räknas från inköpsdatum: grön under 14 dagar, orange från 14, röd från 28. Uppskattat säljvärde och Möjlig vinst räknas med snittpriset på det du redan sålt av omgången, så omgångar utan försäljning räknas inte med där.${gone?' '+gone+' slutsålda omgångar visas inte.':''}</div>`}
+let RCV='m',RCL=0;
+function rcvList(){const g={};S.batches.filter(inRep).forEach(b=>b.sales.forEach(x=>{const d=x.d||b.date,o=x.q*x.p-x.paid;if(o<=0.004)return;if(RCV==='m'&&!d.startsWith(M))return;const nm=(x.c||'').trim()||'(utan namn)',key=nm.toLowerCase()+'|'+b.id+'|'+(RCV==='a'?d.slice(0,7):''),r=g[key]||(g[key]={nm,b:b.name,m:d.slice(0,7),d,owe:0,due:''});r.owe+=o;if(d<r.d)r.d=d;if(x.due&&(!r.due||x.due<r.due))r.due=x.due}));
+const L=Object.values(g).sort((p,q)=>RCV==='a'&&p.m!==q.m?q.m.localeCompare(p.m):q.owe-p.owe),tot=L.reduce((a,r)=>a+r.owe,0),td=today();
+return `<div class="card"><b>Vilka är skyldiga ${RCV==='m'?'för '+M:'(allt sammanlagt)'}</b><div class="tw"><table><tr>${RCV==='a'?'<th>Månad</th>':''}<th>Kund</th><th>Omgång</th><th>Köpte</th><th>Förfaller</th><th>Skyldig</th></tr>${L.map(r=>`<tr>${RCV==='a'?`<td>${r.m}</td>`:''}<td>${esc(r.nm)}</td><td>${esc(r.b)}</td><td class="${agd(r.d)}">${r.d}</td><td class="${r.due&&r.due<td?'neg':''}">${r.due||'–'}</td><td class="neg"><b>${kr(r.owe)}</b></td></tr>`).join('')||`<tr><td colspan="${RCV==='a'?6:5}" class="mu">Ingen är skyldig ${RCV==='m'?'för den här månaden':''}</td></tr>`}${L.length?`<tr><td colspan="${RCV==='a'?5:4}"><b>Totalt</b></td><td class="neg"><b>${kr(tot)}</b></td></tr>`:''}</table></div><div class="row"><button onclick="go('debt')">Gå till Skulder för att registrera betalning</button></div></div>`}
+function rep(){let T={rev:0,cogs:0,cost:0},recv=0,recvM=0;
+const rows=S.batches.filter(inRep).map(b=>{let rev=0,cogs=0,cost=0;
+let hit=0;b.sales.forEach(x=>{recv+=x.q*x.p-x.paid;if((x.d||b.date).startsWith(M)){recvM+=x.q*x.p-x.paid;hit=1;rev+=x.q*x.p;cogs+=x.q*b.cost}});
+b.costs.forEach(x=>{if((x.d||b.date).startsWith(M)){hit=1;cost+=x.a}});
+T.rev+=rev;T.cogs+=cogs;T.cost+=cost;const p=rev-cogs-cost;if(!hit)return'';
+return `<tr><td>${esc(b.name)}</td><td>${kr(b.cost)}</td><td>${kr(rev)}</td><td>${kr(cogs)}</td><td>${kr(cost)}</td><td class="${cl(p)}">${kr(p)}</td></tr>`}).join('');
+const g=curRep()?0:S.gen.filter(x=>x.d.startsWith(M)).reduce((a,x)=>a+x.a,0);T.cost+=g;
+const profit=T.rev-T.cogs-T.cost,base=T.cogs+T.cost;
+return `<h2>Rapport</h2>${rtabs()}<div class="row" style="margin:0 0 8px"><button onclick="mv(-1)">‹</button><input type="month" value="${M}" onchange="M=this.value;draw()" style="flex:0 0 auto"><button onclick="mv(1)">›</button></div>
+<h3 style="margin:8px 0 4px">Månadens resultat</h3><div class="mu" style="font-size:12px">Alla försäljningar och kostnader som är gjorda i månaden, oavsett när omgången köptes. Allmänna kostnader räknas efter eget datum.</div><div class="kp">${k('Omsättning',kr(T.rev))}${k('Inköpskostnad (sålt)',kr(T.cogs))}${k('Övriga kostnader',kr(T.cost))}${k('Vinst',kr(profit),profit)}${k('Marginal',T.rev?pc(profit/T.rev):'–',profit)}${k('ROI',base?pc(profit/base):'–',profit)}<div onclick="RCL=!RCL;draw()" style="display:contents;cursor:pointer" title="Tryck för att se vilka">${RCV==='m'?k('Kunder är skyldiga ('+M+') ▾',kr(recvM),-recvM):k('Kunder är skyldiga (allt) ▾',kr(recv),-recv)}</div></div><div class="row" style="margin:4px 0 8px;align-items:center"><span class="mu" style="font-size:13px">Kunder är skyldiga:</span><button class="${RCV==='m'?'p':''}" onclick="RCV='m';draw()">Vald månad</button><button class="${RCV==='a'?'p':''}" onclick="RCV='a';draw()">Allt sammanlagt</button><button onclick="RCL=!RCL;draw()">${RCL?'Dölj listan ▴':'Visa vilka ▾'}</button></div>${RCL?rcvList():''}
+<div class="tw"><table><tr><th>Omgång</th><th>Inköpspris/st</th><th>Omsättning</th><th>Inköp (sålt)</th><th>Kostnader</th><th>Vinst</th></tr>${rows}${curRep()?'':`<tr><td>Allmänna kostnader</td><td></td><td></td><td></td><td>${kr(g)}</td><td class="${cl(-g)}">${kr(-g)}</td></tr>`}</table></div>
+${mled()}<div class="mu" style="font-size:12px;margin-top:8px">Vinst = omsättning − inköpspris på sålda varor − kostnader. ROI = vinst delat med inköp (sålt) plus kostnader.</div>${arch()}`}
+let CL=[],CS=null,ES=null,EC=null,EP=null;
+function cus(){const m={};S.batches.forEach(b=>b.sales.forEach(x=>{const nm=(x.c||'').trim(),key=nm.toLowerCase();const o=m[key]||(m[key]={nm:nm||'(utan namn)',key,n:0,rev:0,owe:0});o.n++;o.rev+=x.q*x.p;o.owe+=x.q*x.p-x.paid}));
+CL=Object.values(m).sort((a,b)=>b.owe-a.owe);
+return `<h2>Kunder</h2><div class="mu">Tryck på Underlag för att se alla köp och betalningar för en kund, med datum.</div><div class="tw"><table><tr><th>Kund</th><th>Köp</th><th>Totalt</th><th>Skyldig</th><th></th></tr>${CL.map((c,i)=>`<tr><td>${esc(c.nm)}</td><td>${c.n}</td><td>${kr(c.rev)}</td><td class="${c.owe>0?'neg':''}">${c.owe>0?kr(c.owe):'–'}</td><td><button onclick="CS=${i};draw()">Underlag</button></td></tr>`).join('')||'<tr><td colspan="5" class="mu">Inga försäljningar än</td></tr>'}</table></div>${CS!==null&&CL[CS]?stmt(CL[CS]):''}`}
+function stmt(c){const G={};let D2=0,C2=0,tot=0;
+S.batches.forEach(b=>b.sales.forEach(x=>{if((x.c||'').trim().toLowerCase()!==c.key)return;const g=G[b.id]||(G[b.id]={b,ev:[]});const t=x.q*x.p,p=x.pays||[],ini=x.paid-p.reduce((a,y)=>a+y.a,0);
+g.ev.push({d:x.d,o:0,t:'Försäljning: '+qn(x.q)+' st',deb:t,cre:0});
+if(ini>0)g.ev.push({d:x.d,o:1,t:'Betalt vid försäljning',deb:0,cre:ini});
+p.forEach(y=>g.ev.push({d:y.d,o:2,t:'Betalning',deb:0,cre:y.a}))}));
+const secs=Object.values(G).map(g=>{g.ev.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:a.o-b.o);let bal=0;
+const rows=g.ev.map(e=>{bal+=e.deb-e.cre;D2+=e.deb;C2+=e.cre;return `<tr><td>${e.d}</td><td>${esc(e.t)}</td><td>${e.deb?kr(e.deb):''}</td><td class="pos">${e.cre?kr(e.cre):''}</td><td class="${bal>0?'neg':''}">${kr(bal)}</td></tr>`}).join('');tot+=bal;
+return `<h4 style="margin:16px 0 4px">${esc(g.b.name)} <span class="mu" style="font-weight:400">· ${esc(cat(g.b))} · skyldig <b class="${bal>0?'neg':''}">${kr(bal)}</b></span></h4><div class="tw"><table><tr><th>Datum</th><th>Händelse</th><th>Köp</th><th>Betalat</th><th>Skyldig efter</th></tr>${rows}</table></div>`}).join('');
+return `<div class="card" style="margin-top:16px"><div class="row" style="margin:0;align-items:center"><h3 style="margin:0;flex:1 1 150px">Underlag: ${esc(c.nm)}</h3><button onclick="window.print()">Skriv ut</button><button onclick="CS=null;draw()">Stäng</button></div><div class="mu" style="font-size:12px;margin-top:4px">Varje omgång redovisas för sig, så du ser vad kunden är skyldig för.</div><div class="kp"><div><span>Totalt köpt</span><b>${kr(D2)}</b></div><div><span>Totalt betalt</span><b class="pos">${kr(C2)}</b></div><div><span>Skyldig nu (allt)</span><b class="${tot>0?'neg':''}">${kr(tot)}</b></div></div>${secs}</div>`}
+function mon(){(S.bank||[]).forEach(bnInit);const a=S.bank||[],tot=a.reduce((s,x)=>s+x.a,0);a.forEach(x=>{if(!x.id)x.id='k'+Date.now()+Math.floor(Math.random()*1e4)});const sel=a.filter(x=>x.sel),selS=sel.reduce((s,x)=>s+x.a,0),gs=(S.bg||[]).map(g=>{const m=a.filter(x=>g.ids.includes(x.id));return{g,n:m.length,v:m.reduce((s,x)=>s+x.a,0)}});
+return `<h2>Pengar</h2><div class="mu">Saldo och anteckningar per växlare. Uppdatera när du vill.</div>
+<div class="kp">${k('Totalt (alla växlare)',kr(tot))}${a.length?k('Valda växlare ('+sel.length+' av '+a.length+')',sel.length?kr(selS):'–'):''}${a.map(x=>k(esc(x.n),kr(x.a))).join('')}</div>
+${a.length?`<div class="card"><b>Egna summor</b><div class="mu" style="font-size:12px">Bocka i växlarna du vill lägga ihop. Summan räknas direkt.</div><div class="row">${a.map((x,i)=>`<label style="display:flex;gap:8px;align-items:center;padding:8px 12px;border:1px solid ${x.sel?'var(--ok)':'var(--ln)'};border-radius:8px;cursor:pointer;flex:none"><input type="checkbox" style="width:auto;flex:none" ${x.sel?'checked':''} onchange="selBank(${i},this.checked)"><span>${esc(x.n)}</span><span class="mu">${kr(x.a)}</span></label>`).join('')}</div><div style="margin:10px 0 4px;font-size:15px">Summa valda (${sel.length} av ${a.length}): <b style="font-size:20px" class="${sel.length?'pos':''}">${sel.length?kr(selS):'–'}</b></div>${gs.length?`<div class="kp">${gs.map(x=>k(esc(x.g.name)+' ('+x.n+' växlare)',kr(x.v))).join('')}</div><div class="row">${gs.map(x=>`<button onclick="useBG('${x.g.id}')">Välj ${esc(x.g.name)}</button><button title="Ta bort summan" onclick="delBG('${x.g.id}')">✕</button>`).join('')}</div>`:''}<div class="row"><input id="bgn" placeholder="Namn (valfritt)"><button class="p" onclick="addBG()">Spara valda som summa</button><button onclick="selAll(1)">Välj alla</button><button onclick="selAll(0)">Ingen</button></div></div>`:''}
+<div class="card"><b>Ny växlare</b><div class="row"><input id="bn" placeholder="Växlare, t.ex. Eriks växlare"><input id="ba" inputmode="decimal" placeholder="Saldo"><input id="bt" placeholder="Anteckning"><button class="p" onclick="addBank()">Lägg till</button></div></div>
+${a.map((x,i)=>`<div class="card"><div class="row" style="margin:0;align-items:center"><input type="checkbox" title="Räkna med i valda växlare" style="width:auto;flex:none" ${x.sel?'checked':''} onchange="selBank(${i},this.checked)"><input value="${esc(x.n)}" title="Tryck för att ändra namn" style="flex:1 1 120px;font-weight:700;font-size:16px;background:transparent;border:1px dashed transparent" onfocus="this.style.borderColor='var(--ln)'" onblur="this.style.borderColor='transparent'" onkeydown="if(event.key==='Enter')this.blur()" onchange="renBank(${i},this.value)"><span class="mu" style="flex:none;font-size:12px" title="Tryck på namnet för att ändra">✎</span><input id="bs${i}" inputmode="decimal" value="${x.a}" style="flex:0 1 130px" onkeydown="if(event.key==='Enter')setBank(${i})"><button onclick="delBank(${i})">✕</button></div><textarea id="bz${i}" placeholder="Anteckning. Rader som börjar med + eller − läggs till på saldot, t.ex. +10900 eller −5000" style="height:56px;margin-top:8px" oninput="bnPrev(${i})">${esc(x.t||'')}</textarea><div class="row"><button onpointerdown="micT('bz${i}')" onpointerup="micE()" onpointerleave="micE()">🎤 Håll och prata</button><button class="p" onclick="setBank(${i})">Spara</button><span id="bp${i}" style="align-self:center;font-size:13px"></span><span class="mu" style="align-self:center;font-size:12px">Uppdaterad ${x.d||'–'}</span></div></div>`).join('')||'<div class="mu">Inga växlare än.</div>'}`}
+function addBank(){const n=$('#bn').value.trim();if(!n)return;const t0=$('#bt').value.trim();(S.bank=S.bank||[]).push({id:'k'+Date.now(),n,a:num($('#ba').value),t:t0,ns:noteSum(t0),d:today()});save();draw()}
+const noteSum=t=>String(t||'').split(/\n/).reduce((a,l)=>{const m=l.match(/^\s*([+\-−–])\s*(\d[\d\s.,]*)\s*(k(?![a-zåäö]))?/i);if(!m)return a;let v=num(m[2])*(m[3]?1000:1);return a+(m[1]==='+'?v:-v)},0);
+const bnInit=x=>{if(x.ns==null)x.ns=noteSum(x.t)};
+function bnPrev(i){const x=S.bank[i];bnInit(x);const d=noteSum($('#bz'+i).value)-x.ns,el=$('#bp'+i);if(!el)return;if(Math.abs(d)<0.005){el.innerHTML='';return}const nb=num($('#bs'+i).value)+d;el.innerHTML=`<span class="${cl(d)}">${d>0?'+':''}${kr(d)}</span> <span class="mu">→ saldo blir ${kr(nb)} när du sparar</span>`}
+function bankPick(b){const a=S.bank||[],sp=b&&supT(b);if(!a.length&&!sp)return `<div class="row" style="align-items:center;margin-top:6px"><span class="neg" style="font-size:13px">Du har inga växlare än. Betalningar måste gå till en växlare.</span><button class="p" onclick="go('mon')">＋ Lägg till växlare</button></div>`;const cur=a.some(x=>x.id===S.payBank)||(sp&&S.payBank==='sup')?S.payBank:'';
+return `<div class="row" style="align-items:center;margin-top:6px"><span class="mu" style="font-size:13px">Betalningen går till:</span>${a.map(x=>`<label style="display:flex;gap:6px;align-items:center;padding:6px 10px;border:1px solid var(--ln);border-radius:8px;cursor:pointer;flex:none"><input type="radio" name="pbk" style="width:auto;flex:none" value="${x.id}" ${cur===x.id?'checked':''} onchange="S.payBank=this.value;save()">${esc(x.n)}</label>`).join('')}${sp?`<label style="display:flex;gap:6px;align-items:center;padding:6px 10px;border:1px solid var(--bad);border-radius:8px;cursor:pointer;flex:none"><input type="radio" name="pbk" style="width:auto;flex:none" value="sup" ${cur==='sup'?'checked':''} onchange="S.payBank='sup';save()">→ Leverantör: ${esc((sp.sup&&sp.sup.n)||'leverantören')}</label>`:''}</div>`}
+function needBk(a,b){if(!(a>0))return true;if((S.bank||[]).some(z=>z.id===S.payBank))return true;if(S.payBank==='sup'&&b&&supT(b))return true;const t=document.createElement('div');t.style.cssText='position:fixed;left:20px;right:20px;bottom:20px;z-index:60;background:var(--card);color:var(--bad);border:2px solid var(--bad);border-radius:10px;padding:12px 14px;font-size:15px;font-weight:600;box-shadow:0 6px 24px rgba(0,0,0,.25)';t.textContent=(S.bank||[]).length?'⚠ Välj en växlare först. Betalningen sparades inte.':'⚠ Lägg till en växlare under Pengar först. Betalningen sparades inte.';document.body.appendChild(t);setTimeout(()=>t.remove(),5000);const r=document.querySelector('input[name=pbk]');if(r&&r.closest('.row')){const w=r.closest('.row');w.style.outline='2px solid var(--bad)';w.style.borderRadius='8px';w.scrollIntoView({block:'center',behavior:'smooth'})}return false}
+function toBank(a,txt,d,b,pc){a=Math.round(a*100)/100;if(!(a>0))return '';if(S.payBank==='sup'&&b){const o=supT(b);if(o){const p=o.sup,cur=p.cur||'SEK',am=Math.round(a/fxr(cur)*100)/100;(p.pays=p.pays||[]).push({d:d||today(),a:am,sek:a,bk:'kund',t:txt,pc:pc||'SEK',po:pc&&pc!=='SEK'?Math.round(a/fxr(pc)*100)/100:a});return ' '+kr(a)+(cur!=='SEK'?' ('+cm(am,cur)+')':'')+' betalt direkt till '+(p.n||'leverantören')+'.'}}const x=(S.bank||[]).find(z=>z.id===S.payBank);if(!x)return '';bnInit(x);x.t=((x.t||'').trim()?(x.t||'').trim()+'\n':'')+'+'+a+' kr · '+txt+' · '+(d||today());x.a=Math.round((x.a+a)*100)/100;x.ns=Math.round((x.ns+a)*100)/100;x.d=today();return ' '+kr(a)+' lagt på '+x.n+'.'}
+function setBank(i){const x=S.bank[i];bnInit(x);const t=$('#bz'+i)?$('#bz'+i).value.trim():x.t,ns=noteSum(t);x.a=Math.round((num($('#bs'+i).value)+ns-x.ns)*100)/100;x.ns=ns;x.t=t;x.d=today();save();draw()}
+function noteBank(i){setBank(i)}
+function delBank(i){const id=S.bank[i].id;S.bank.splice(i,1);(S.bg||[]).forEach(g=>{g.ids=g.ids.filter(z=>z!==id)});S.bg=(S.bg||[]).filter(g=>g.ids.length);save();draw()}
+function renBank(i,v){v=v.trim();if(!v){draw();return}S.bank[i].n=v;save();draw()}
+function selBank(i,v){S.bank[i].sel=!!v;save();draw()}
+function selAll(v){(S.bank||[]).forEach(x=>x.sel=!!v);save();draw()}
+function addBG(){const ids=(S.bank||[]).filter(x=>x.sel).map(x=>x.id);if(!ids.length)return;const n=$('#bgn').value.trim()||(S.bank||[]).filter(x=>x.sel).map(x=>x.n).join(' + ');(S.bg=S.bg||[]).push({id:'g'+Date.now(),name:n,ids});save();draw()}
+function useBG(id){const g=(S.bg||[]).find(x=>x.id==id);if(!g)return;S.bank.forEach(x=>x.sel=g.ids.includes(x.id));save();draw()}
+function delBG(id){S.bg=(S.bg||[]).filter(x=>x.id!=id);save();draw()}
+function lastSale(b){return b.sales.reduce((m,x)=>x.d>m?x.d:m,'')}
+function snap(b){const s=st(b),last=lastSale(b);
+const days=last?Math.max(0,Math.round((new Date(last)-new Date(b.date))/864e5)):null;
+const r={id:b.id,name:b.name,buy:b.date,closed:b.closed,qty:b.qty,cost:b.cost,sold:s.sold,rev:s.rev,cogs:s.cogs,costs:s.cost,profit:s.profit,recv:s.recv,days,notes:b.notes||[]};
+S.archive=S.archive||[];const i=S.archive.findIndex(x=>x.id==b.id);if(i>=0)S.archive[i]=r;else S.archive.push(r)}
+function closeB(id,keep){const b=B(id);if(!keep)b.closed=lastSale(b)||today();snap(b);save();draw()}
+function syncClosed(){let ch=0;const n0=(S.archive||[]).length;S.archive=(S.archive||[]).filter(x=>B(x.id));if(S.archive.length!==n0)ch=1;S.batches.forEach(b=>{if(!b.closed)return;const ls=lastSale(b);if(ls&&ls.slice(0,7)!==b.closed.slice(0,7))b.closed=ls;const o=JSON.stringify((S.archive||[]).find(x=>x.id==b.id));snap(b);if(JSON.stringify(S.archive.find(x=>x.id==b.id))!==o)ch=1});if(ch)save()}
+function reopen(id){const b=B(id);if(b)b.closed=null;S.archive=(S.archive||[]).filter(x=>x.id!=id);save();draw()}
+function arch(){const A=(S.archive||[]).filter(x=>{const lb=B(x.id);return lb?lb.closed&&inRep(lb):!curRep()}),a=A.filter(x=>x.buy.startsWith(M));
+const t=a.reduce((o,x)=>{o.rev+=x.rev;o.cogs+=x.cogs;o.costs+=x.costs;o.profit+=x.profit;o.sold+=x.sold;return o},{rev:0,cogs:0,costs:0,profit:0,sold:0}),base=t.cogs+t.costs;
+const g={};S.batches.filter(inRep).forEach(b=>{const seen={},G=m=>{const o=g[m]||(g[m]={n:0,cl:0,rev:0,profit:0,base:0});if(!seen[m]){seen[m]=1;o.n++;o.cl+=b.closed?1:0}return o};b.sales.forEach(x=>{const o=G((x.d||b.date).slice(0,7)),r=x.q*x.p,c=x.q*b.cost;o.rev+=r;o.profit+=r-c;o.base+=c});b.costs.forEach(x=>{const o=G((x.d||b.date).slice(0,7));o.profit-=x.a;o.base+=x.a})});
+return `<h3 style="margin:16px 0 4px">Månad för månad</h3><div class="tw"><table><tr><th>Månad</th><th>Omgångar</th><th>Omsättning</th><th>Vinst</th><th>ROI</th></tr>${Object.keys(g).sort().reverse().map(m=>`<tr><td>${m}</td><td>${g[m].n}</td><td>${kr(g[m].rev)}</td><td class="${cl(g[m].profit)}">${kr(g[m].profit)}</td><td>${g[m].base?pc(g[m].profit/g[m].base):'–'}</td></tr>`).join('')||'<tr><td colspan="6" class="mu">Inget sparat än</td></tr>'}</table></div>`}
+const cat=b=>{let c=(b.cat||b.name).trim();if(!b.cat)c=c.replace(/^\d+\s+/,'').replace(/\s+\d+$/,'');c=c.trim()||b.name;return c.charAt(0).toUpperCase()+c.slice(1).toLowerCase()};
+function rec(b){const s=st(b),a=b.closed&&(S.archive||[]).find(x=>x.id==b.id);const r=a||{rev:s.rev,cogs:s.cogs,costs:s.cost,profit:s.profit,sold:s.sold,days:bDays(b)};
+return{b,cat:cat(b),sold:r.sold,rev:r.rev,base:r.cogs+r.costs,profit:r.profit,recv:s.recv,closed:!!b.closed,days:r.days}}
+let OVP='all';
+const bDays=b=>{const q=b.sales.reduce((a,x)=>a+x.q,0)+lostQ(b);if(q<b.qty-1e-9)return null;const ls=lastSale(b);return ls?Math.max(0,Math.round((new Date(ls)-new Date(b.date))/864e5)):null};
+function recP(b,pf){if(OVP==='all')return rec(b);const sd=x=>x.d||b.date,SL=b.sales.filter(x=>pf(sd(x))),CS=b.costs.filter(x=>pf(sd(x)));
+if(!SL.length&&!CS.length&&!pf(b.date))return null;let sold=0,rev=0,paid=0;SL.forEach(x=>{sold+=x.q;rev+=x.q*x.p;paid+=x.paid});sold=Math.round(sold*1e6)/1e6;
+const cogs=sold*b.cost,cost=CS.reduce((a,x)=>a+x.a,0),a=b.closed&&(S.archive||[]).find(x=>x.id==b.id);
+return{b,cat:cat(b),sold,rev,base:cogs+cost,profit:rev-cogs-cost,recv:rev-paid,closed:!!b.closed,days:bDays(b)}}
+function ovP(){const t=today(),y=t.slice(0,4),m=t.slice(0,7),d0=new Date(+y,+t.slice(5,7)-3,1),f3=d0.getFullYear()+'-'+String(d0.getMonth()+1).padStart(2,'0');
+return OVP==='m'?d=>d.startsWith(m):OVP==='3m'?d=>d.slice(0,7)>=f3&&d.slice(0,7)<=m:OVP==='y'?d=>d.startsWith(y):()=>true}
+function ovCash(){const bank=(S.bank||[]).reduce((a,x)=>a+x.a,0);let recv=0,stock=0;S.batches.forEach(b=>{const s=st(b);recv+=Math.max(0,s.recv);stock+=Math.max(0,s.rem)*b.cost});
+const tot=bank+recv+stock,pv=(S.priv||[]).reduce((a,o)=>a+prLk(o),0);
+return `<h3 style="margin:16px 0 4px">Pengarna just nu</h3><div class="mu" style="font-size:12px">Det du har i bolaget idag, oavsett vald period.</div><div class="kp">${k('Pengar hos växlare',kr(bank))}${k('+ Kunder är skyldiga',kr(recv))}${k('+ Lager (inköpspris)',kr(stock))}${k('= Totalt värde',kr(tot),tot)}</div>${pv>0?`<div class="mu" style="font-size:12px">Privata skulder till dig (${kr(pv)}) räknas inte med.</div>`:''}`}
+let OVB=null;
+function ovChart(PB){const g={},pf=ovP(),G=m=>g[m]||(g[m]={rev:0,pr:0,cogs:0,cost:0,n:0});PB.forEach(b=>{b.sales.forEach(x=>{const d=x.d||b.date;if(!pf(d))return;const o=G(d.slice(0,7));o.rev+=x.q*x.p;o.pr+=x.q*(x.p-b.cost);o.cogs+=x.q*b.cost;o.n++});b.costs.forEach(x=>{const d=x.d||b.date;if(!pf(d))return;const o=G(d.slice(0,7));o.pr-=x.a;o.cost+=x.a})});
+S.gen.forEach(x=>{if(!pf(x.d))return;const o=G(x.d.slice(0,7));o.pr-=x.a;o.cost+=x.a});
+const ms=Object.keys(g).sort().slice(-12);if(!ms.length)return '';const sel=ms.includes(OVB)?OVB:ms[ms.length-1];
+const W=640,H=200,pt=14,pb=24,ph=H-pt-pb,mx=Math.max(0,...ms.map(m=>Math.max(g[m].rev,g[m].pr))),mn=Math.min(0,...ms.map(m=>g[m].pr)),rg=(mx-mn)||1,y=v=>pt+(mx-v)/rg*ph,sl=(W-16)/ms.length,bw=Math.min(30,sl/3),y0=y(0);
+const bar=(x,v,c,t)=>`<rect x="${x}" y="${Math.min(y(v),y0)}" width="${bw}" height="${Math.max(1,Math.abs(y(v)-y0))}" rx="2" style="fill:${c};pointer-events:none"><title>${t}: ${kr(v)}</title></rect>`;
+const bars=ms.map((m,i)=>{const cx=8+sl*i+sl/2,o=g[m];return `<rect x="${8+sl*i+2}" y="0" width="${sl-4}" height="${H}" rx="4" style="fill:${m===sel?'rgba(37,99,235,.10)':'transparent'};cursor:pointer" onclick="OVB='${m}';draw()"></rect>`+bar(cx-bw-1,o.rev,'var(--mu)','Omsättning '+m)+bar(cx+1,o.pr,o.pr<0?'var(--bad)':'var(--ok)','Vinst '+m)+`<text x="${cx}" y="${H-8}" text-anchor="middle" font-size="11" style="fill:${m===sel?'var(--ac)':'var(--mu)'};font-weight:${m===sel?700:400};pointer-events:none">${m.slice(2)}</text>`}).join('');
+const o=g[sel],info=`<div class="card" style="margin-top:6px"><b>${sel}</b><div class="kp">${k('Omsättning',kr(o.rev))}${k('Inköpspris (sålt)',kr(o.cogs))}${k('Kostnader',kr(o.cost))}${k('Vinst',kr(o.pr),o.pr)}${k('Försäljningar',o.n)}</div><div class="mu" style="font-size:12px">Vinst = ${kr(o.rev)} − ${kr(o.cogs)} − ${kr(o.cost)} = <b class="${cl(o.pr)}">${kr(o.pr)}</b></div><div class="row"><button onclick="M='${sel}';go('rep')">Öppna rapporten för ${sel}</button></div></div>`;
+return `<h3 style="margin:16px 0 4px">Månad för månad</h3><div class="mu" style="font-size:12px"><span style="color:var(--mu)">■</span> Omsättning &nbsp; <span class="pos">■</span> Vinst efter allmänna kostnader. Tryck på en månad för att se siffrorna.</div><svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;max-width:760px"><line x1="0" x2="${W}" y1="${y0}" y2="${y0}" style="stroke:var(--ln);pointer-events:none"/>${bars}</svg>${info}`}
+function ovTop(PB){const m={},pf=ovP();PB.forEach(b=>b.sales.forEach(x=>{if(!pf(x.d||b.date))return;const nm=(x.c||'').trim(),key=nm.toLowerCase(),o=m[key]||(m[key]={nm:nm||'(utan namn)',n:0,rev:0,owe:0});o.n++;o.rev+=x.q*x.p;o.owe+=x.q*x.p-x.paid}));
+const L=Object.values(m);if(!L.length)return '';const tr=L.reduce((a,o)=>a+o.rev,0),top=L.slice().sort((p,q)=>q.rev-p.rev).slice(0,5),ow=L.filter(o=>o.owe>0.004).sort((p,q)=>q.owe-p.owe).slice(0,5);
+return `<h3 style="margin:20px 0 6px">Toppkunder</h3><div class="tw"><table><tr><th>Kund</th><th>Köp</th><th>Köpt för</th><th>Andel</th><th>Skyldig</th></tr>${top.map(o=>`<tr><td>${esc(o.nm)}</td><td>${o.n}</td><td>${kr(o.rev)}</td><td>${tr?pc(o.rev/tr):'–'}</td><td class="${o.owe>0.004?'neg':''}">${o.owe>0.004?kr(o.owe):'–'}</td></tr>`).join('')}</table></div>${ow.length?`<h3 style="margin:20px 0 6px">Mest skyldiga</h3><div class="tw"><table><tr><th>Kund</th><th>Skyldig</th><th>Av totalt köpt</th></tr>${ow.map(o=>`<tr><td>${esc(o.nm)}</td><td class="neg">${kr(o.owe)}</td><td>${o.rev?pc(o.owe/o.rev):'–'}</td></tr>`).join('')}</table></div>`:''}`}
+function ov(){const pf=ovP(),R=S.batches.map(b=>recP(b,pf)).filter(Boolean),PB=R.map(r=>r.b),G={};R.forEach(r=>{(G[r.cat]=G[r.cat]||[]).push(r)});
+const sum=a=>a.reduce((o,r)=>{o.n++;o.cl+=r.closed?1:0;o.sold+=r.sold;o.rev+=r.rev;o.base+=r.base;o.profit+=r.profit;o.recv+=r.recv;if(r.days!=null){o.d+=r.days;o.dn++}return o},{n:0,cl:0,sold:0,rev:0,base:0,profit:0,recv:0,d:0,dn:0});
+const T=sum(R),gen=S.gen.filter(x=>pf(x.d)).reduce((a,x)=>a+x.a,0),net=T.profit-gen,bank=(S.bank||[]).reduce((a,x)=>a+x.a,0);
+const row=(n,o,t,bold)=>`<tr${bold?' style="font-weight:600"':''}><td>${n}</td><td>${t}</td><td>${qn(o.sold)}</td><td>${kr(o.rev)}</td><td>${kr(o.base)}</td><td class="${cl(o.profit)}">${kr(o.profit)}</td><td>${o.base?pc(o.profit/o.base):'–'}</td><td>${o.sold?kr(o.profit/o.sold):'–'}</td><td>${o.dn?Math.round(o.d/o.dn)+' d':'–'}</td></tr>`;
+const names=Object.keys(G).sort((x,y)=>sum(G[y]).profit-sum(G[x]).profit);
+const rows=names.map(n=>{const o=sum(G[n]);if(G[n].length===1){const r=G[n][0];return row(esc(n)+' <span class="mu" style="font-weight:400">· '+esc(r.b.name)+'</span>',o,(r.sold>=r.b.qty-1e-9?'slutsåld':'pågår'),1)}return row(esc(n),o,o.n+' st',1)+G[n].map(r=>row('&nbsp;&nbsp;↳ '+esc(r.b.name),sum([r]),(r.sold>=r.b.qty-1e-9?'slutsåld':'pågår'),0)).join('')}).join('');
+return `<h2>Översikt</h2><div class="mu">Allt som en helhet, och per produkt. Omgångar med samma produkt slås ihop. "10 bilar 1" och "10 bilar 2" blir produkten Bilar.</div><div class="row" style="margin:8px 0">${[['all','Allt'],['m','Denna månad'],['3m','Senaste 3 mån'],['y','I år']].map(([v,t])=>`<button class="${OVP===v?'p':''}" onclick="OVP='${v}';draw()">${t}</button>`).join('')}</div>
+<div class="kp">${k('Omsättning',kr(T.rev))}${k('Inköp + omgångskostnader',kr(T.base))}${k(gen>0?'Vinst på omgångar':'Vinst',kr(T.profit),T.profit)}${gen>0?k('Allmänna kostnader',kr(gen))+k('Nettovinst',kr(net),net):''}${k('ROI',T.base+gen?pc(net/(T.base+gen)):'–',net)}${k('Kunder är skyldiga',kr(T.recv),-T.recv)}</div>${ovCash()}${ovChart(PB)}
+<div class="tw"><table><tr><th>Produkt / omgång</th><th>Omgångar</th><th>Sålda</th><th>Omsättning</th><th>Inköp + kost.</th><th>Vinst</th><th>ROI</th><th>Vinst/st</th><th>Snitt dagar</th></tr>${rows||'<tr><td colspan="9" class="mu">Inga omgångar än</td></tr>'}${row('Totalt (omgångar)',T,T.n+' st',1)}</table></div>
+${ovTop(PB)}<div class="mu" style="font-size:12px;margin-top:8px">Försäljningar och kostnader räknas på den månad de gjordes, inte på inköpsdatum. Vinsten här är före allmänna kostnader. Produkt väljs automatiskt från namnet, eller skriv den själv under "Ändra omgång".</div>`}
+let DG=[],DP=[];
+let PF='Alla',PE=null;
+const prL=o=>Math.max(0,o.amt-o.pays.reduce((a,y)=>a+y.a,0));
+// ===== Valuta =====
+const CUR=['SEK','EUR','USD'];const feeF=f=>f>0&&f<100?100/(100-f):1;let FXE=0;
+const fxr=c=>!c||c==='SEK'?1:(S.fx&&S.fx[c]&&+S.fx[c].r)||(c==='EUR'?11:10);
+const fx=(v,c)=>v*fxr(c);
+const cm=(v,c)=>!c||c==='SEK'?kr(v):(Math.round(v*100)/100).toLocaleString('sv-SE')+(c==='EUR'?' €':' $');
+const cm2=(v,c)=>!c||c==='SEK'?kr(v):cm(v,c)+` <span class="mu" style="font-size:11px;white-space:nowrap">≈ ${kr(fx(v,c))}</span>`;
+const prLk=o=>fx(prL(o),o.cur);
+const curSel=(id,v)=>`<select id="${id}" style="flex:0 0 auto;width:auto">${CUR.map(c=>`<option${c===(v||'SEK')?' selected':''}>${c}</option>`).join('')}</select>`;
+async function getFx(force){S.fx=S.fx||{};if(!force&&S.fx.d===today())return;let j=null;
+ for(const u of['https://api.frankfurter.dev/v1/latest?from=EUR&to=SEK,USD','https://api.frankfurter.app/latest?from=EUR&to=SEK,USD']){try{const r=await fetch(u);if(r.ok){j=await r.json();break}}catch(e){}}
+ if(!j||!j.rates||!j.rates.SEK||!j.rates.USD){FXE=1;draw();return}FXE=0;
+ const v={EUR:j.rates.SEK,USD:j.rates.SEK/j.rates.USD};CUR.slice(1).forEach(c=>{if(!(S.fx[c]&&S.fx[c].man))S.fx[c]={r:Math.round(v[c]*1e4)/1e4,src:'ECB '+j.date}});S.fx.d=today();save();draw()}
+function setFx(c,v){S.fx=S.fx||{};const n=num(v);if(n>0)S.fx[c]={r:n,src:'egen kurs',man:1};else{delete S.fx[c];S.fx.d='';getFx(1)}save();draw()}
+function fxCard(){const F=S.fx||{};return `<div class="card"><b>Valutakurser</b> <span class="mu" style="font-size:12px">· allt räknas om till kronor</span><div class="row" style="align-items:center;margin-top:6px">${CUR.slice(1).map(c=>`<span>1 ${c} =</span><input inputmode="decimal" value="${F[c]?String(F[c].r).replace('.',','):''}" placeholder="kurs" style="width:80px;flex:0 0 auto" onchange="setFx('${c}',this.value)"><span>kr</span><span class="mu" style="font-size:11px">${F[c]?esc(F[c].src):'ungefärlig'}</span><a href="https://www.xe.com/currencyconverter/convert/?Amount=1&From=${c}&To=SEK" target="_blank" rel="noopener" style="font-size:13px;margin-right:12px">Kolla på XE ↗</a>`).join('')}<button onclick="getFx(1)">↻ Hämta senaste</button></div><div class="mu" style="font-size:11px">${FXE?'<span class="neg">Kunde inte hämta kurser just nu. Skriv in kursen själv eller försök igen.</span> ':''}Tryck <b>Kolla på XE</b>, skriv in XE:s kurs i rutan och tryck Enter. Då används den. Står rutan tom används Europeiska centralbankens kurs.</div></div>`}
+function priv(){const O=S.priv,tdy=today(),open=O.filter(o=>prL(o)>0.004),A=o=>PF==='Alla'||o.who.toLowerCase()===PF.toLowerCase();
+const f=open.filter(A).sort((p,q)=>(p.due||'9999')<(q.due||'9999')?-1:1),done=O.filter(o=>prL(o)<=0.004&&A(o));
+const tot=open.reduce((a,o)=>a+prLk(o),0),over=open.filter(o=>o.due&&o.due<tdy).reduce((a,o)=>a+prLk(o),0),got=O.reduce((a,o)=>a+fx(o.pays.reduce((s,y)=>s+y.a,0),o.cur),0);
+const pm={};open.forEach(o=>{const key=o.who.toLowerCase(),e=pm[key]||(pm[key]={nm:o.who,n:0,v:0});e.n++;e.v+=prLk(o)});const per=Object.values(pm).sort((p,q)=>q.v-p.v);
+const pays=[];O.forEach(o=>o.pays.forEach((y,j)=>{if(A(o))pays.push({o,y,j})}));pays.sort((p,q)=>p.y.d<q.y.d?1:-1);
+const rowO=o=>{const l=prL(o);if(PE===o.id)return `<tr><td><input id="pre_w" value="${esc(o.who)}" style="width:100px"></td><td><input id="pre_x" value="${esc(o.what||'')}" style="width:130px"></td><td>${o.d}</td><td><input id="pre_u" type="date" value="${o.due||''}"></td><td><input id="pre_a" inputmode="decimal" value="${o.amt}" style="width:100px">${curSel('pre_c',o.cur)}</td><td colspan="5"><button onclick="savePr('${o.id}')">Spara</button><button onclick="PE=null;draw()">✕</button></td></tr>`;
+return `<tr><td>${esc(o.who)}</td><td>${esc(o.what||'–')}</td><td>${o.d}</td><td class="${l>0&&o.due&&o.due<tdy?'neg':''}">${o.due||'–'}</td><td>${cm2(o.amt,o.cur)}</td><td>${cm(o.amt-l,o.cur)}</td>${l>0?`<td class="neg">${cm2(l,o.cur)}</td><td><input id="prp_${o.id}" inputmode="decimal" placeholder="Belopp" style="width:90px"></td><td><button onclick="payPr('${o.id}')">Fått</button><button onclick="payPr('${o.id}',1)">Allt</button></td>`:`<td class="pos">✅ betald</td><td></td><td></td>`}<td><button title="Ändra" onclick="PE='${o.id}';draw()">✎</button><button title="Ta bort" onclick="delPr('${o.id}')">${DELID==='p'+o.id?'⚠ Tryck igen':'✕'}</button></td></tr>`};
+return `<h2>Privata skulder</h2><div class="mu">Pengar som folk är skyldiga dig privat, inte bolaget. Det räknas inte in i rapporterna eller vinsten.</div>
+${fxCard()}
+<div class="kp">${k('Folk är skyldiga mig',kr(tot),tot?-tot:undefined)}${k('Varav förfallet',kr(over),over?-over:undefined)}${k('Fått in totalt',kr(got))}${k('Personer med skuld',per.length+' st')}</div>
+<div class="card"><b>Ny skuld</b><div class="row"><input id="prw" placeholder="Vem, t.ex. Jonas"><input id="prx" placeholder="Vad gäller det (valfritt)"></div><div class="row"><input id="pra" inputmode="decimal" placeholder="Belopp">${curSel('prc','SEK')}<input id="prd" type="date" value="${tdy}" title="Datum"><input id="pru" type="date" title="Ska betalas senast (valfritt)"><button class="p" onclick="addPr()">Lägg till</button></div></div>
+${per.length?`<h3 style="margin:12px 0 4px">Per person</h3><div class="row" style="margin:0 0 8px"><button class="${PF==='Alla'?'p':''}" onclick="PF='Alla';draw()">Alla</button>${per.map(e=>`<button class="${PF.toLowerCase()===e.nm.toLowerCase()?'p':''}" onclick="PF='${esc(e.nm).replace(/'/g,"\\'")}';draw()">${esc(e.nm)} · ${kr(e.v)}</button>`).join('')}</div>`:''}
+<div class="row" style="margin:0 0 6px;align-items:center"><span class="mu" style="font-size:12px">Datum för betalning:</span><input id="prpd" type="date" value="${tdy}" style="flex:0 0 auto"></div>${bankPick()}
+<div class="tw"><table><tr><th>Vem</th><th>Vad</th><th>Datum</th><th>Senast</th><th>Belopp</th><th>Fått</th><th>Kvar</th><th>Belopp</th><th></th><th></th></tr>${f.concat(done).map(rowO).join('')||'<tr><td colspan="10" class="mu">Inga privata skulder. Lägg till en ovan.</td></tr>'}</table></div>
+<h3 style="margin:16px 0 4px">Betalningar jag fått</h3><div class="tw"><table><tr><th>Datum</th><th>Vem</th><th>Vad</th><th>Belopp</th><th></th></tr>${pays.map(e=>`<tr><td>${e.y.d}</td><td>${esc(e.o.who)}</td><td>${esc(e.o.what||'–')}</td><td class="pos">${cm2(e.y.a,e.o.cur)}</td><td><button title="Ångra" onclick="unpayPr('${e.o.id}',${e.j})">✕</button></td></tr>`).join('')||'<tr><td colspan="5" class="mu">Inga betalningar än</td></tr>'}</table></div>`}
+function addPr(){const w=$('#prw').value.trim(),a=num($('#pra').value);if(!w||!(a>0))return;S.priv.push({id:'p'+Date.now()+Math.floor(Math.random()*1e3),who:w,what:$('#prx').value.trim(),amt:a,cur:$('#prc').value||'SEK',d:$('#prd').value||today(),due:$('#pru').value,pays:[]});save();draw()}
+function payPr(id,all){const o=S.priv.find(x=>x.id==id);if(!o)return;const l=prL(o);let a=all?l:num($('#prp_'+id).value);if(!(a>0))return;a=Math.min(a,l);if(!needBk(a))return;const dt=$('#prpd').value||today();o.pays.push({d:dt,a});const bk=toBank(fx(a,o.cur),(o.who||'Privat')+' · privat skuld'+(o.cur&&o.cur!=='SEK'?' · '+cm(a,o.cur)+' à '+String(fxr(o.cur)).replace('.',',')+' kr':''),dt);save();draw();if(bk){const t=document.createElement('div');t.style.cssText='position:fixed;left:20px;bottom:20px;z-index:60;background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:10px 14px;font-size:14px;box-shadow:0 6px 24px rgba(0,0,0,.2)';t.textContent='✅'+bk;document.body.appendChild(t);setTimeout(()=>t.remove(),5000)}}
+function unpayPr(id,j){const o=S.priv.find(x=>x.id==id);if(!o)return;o.pays.splice(j,1);save();draw()}
+function savePr(id){const o=S.priv.find(x=>x.id==id);if(!o)return;const a=num($('#pre_a').value);if(!(a>0))return;o.who=$('#pre_w').value.trim()||o.who;o.what=$('#pre_x').value.trim();o.due=$('#pre_u').value;o.amt=a;o.cur=$('#pre_c').value||'SEK';PE=null;save();draw()}
+function delPr(id){if(DELID!=='p'+id){DELID='p'+id;draw();return}DELID=null;S.priv=S.priv.filter(x=>x.id!=id);save();draw()}
+let DV='in',OF='Alla',OE=null;
+const OC=['Privat','Företag','Lån / bank','Leverantör','Skatt','Annat'];
+const oL=o=>Math.max(0,o.amt-o.pays.reduce((a,y)=>a+y.a,0));
+function debts(){return `<h2>Skulder</h2>${debtsIn()}`}
+function debtsOut(){const O=S.owe,tdy=today(),A=o=>OF==='Alla'||o.cat===OF;
+const open=O.filter(o=>oL(o)>0.004),f=open.filter(A).sort((p,q)=>(p.due||'9999')<(q.due||'9999')?-1:1),done=O.filter(o=>oL(o)<=0.004&&A(o));
+const tot=open.reduce((a,o)=>a+oL(o),0),over=open.filter(o=>o.due&&o.due<tdy).reduce((a,o)=>a+oL(o),0),paid=O.reduce((a,o)=>a+o.pays.reduce((s,y)=>s+y.a,0),0);
+const byc=OC.map(c=>({c,v:open.filter(o=>o.cat===c).reduce((a,o)=>a+oL(o),0)})).filter(x=>x.v>0);
+const pays=[];O.forEach(o=>o.pays.forEach((y,j)=>{if(A(o))pays.push({o,y,j})}));pays.sort((p,q)=>p.y.d<q.y.d?1:-1);
+const rowO=o=>{const l=oL(o);if(OE===o.id)return `<tr><td><input id="eo_w" value="${esc(o.who)}" style="width:100px"></td><td><input id="eo_x" value="${esc(o.what||'')}" style="width:120px"></td><td><select id="eo_c">${OC.map(c=>`<option${c===o.cat?' selected':''}>${c}</option>`).join('')}</select></td><td>${o.d}</td><td><input id="eo_u" type="date" value="${o.due||''}"></td><td><input id="eo_a" inputmode="decimal" value="${o.amt}" style="width:100px"></td><td colspan="4"><button onclick="saveO('${o.id}')">Spara</button><button onclick="OE=null;draw()">✕</button></td></tr>`;
+return `<tr><td>${esc(o.who)}</td><td>${esc(o.what||'–')}</td><td>${esc(o.cat)}</td><td>${o.d}</td><td class="${l>0&&o.due&&o.due<tdy?'neg':''}">${o.due||'–'}</td><td>${kr(o.amt)}</td><td>${kr(o.amt-l)}</td>${l>0?`<td class="neg">${kr(l)}</td><td><input id="po_${o.id}" inputmode="decimal" placeholder="Belopp" style="width:90px"></td><td><button onclick="payO('${o.id}')">Betala</button><button onclick="payO('${o.id}',1)">Allt</button></td>`:`<td class="pos">✅ betald</td><td></td><td></td>`}<td><button title="Ändra" onclick="OE='${o.id}';draw()">✎</button><button title="Ta bort" onclick="delO('${o.id}')">${DELID==='o'+o.id?'⚠ Tryck igen':'✕'}</button></td></tr>`};
+return `<div class="mu">Det du själv är skyldig: privata lån, fakturor, leverantörer, skatt. Skriv in en skuld och betala av den i delar, med datum.</div>
+<div class="kp">${k('Jag är skyldig',kr(tot),tot?-tot:undefined)}${k('Varav förfallet',kr(over),over?-over:undefined)}${k('Betalat av totalt',kr(paid))}${byc.map(x=>k(esc(x.c),kr(x.v))).join('')}</div>
+<div class="card"><b>Ny skuld</b><div class="row"><input id="ow" placeholder="Till vem, t.ex. Erik"><input id="ox" placeholder="Vad gäller det"><select id="oc">${OC.map(c=>`<option>${c}</option>`).join('')}</select></div><div class="row"><input id="oa" inputmode="decimal" placeholder="Belopp"><input id="od0" type="date" value="${tdy}" title="Datum"><input id="ou" type="date" title="Förfaller (valfritt)"><button class="p" onclick="addOwe()">Lägg till</button></div></div>
+<div class="row" style="margin:8px 0">${['Alla'].concat(OC).map(c=>`<button class="${OF===c?'p':''}" onclick="OF='${c}';draw()">${c}</button>`).join('')}</div>
+<div class="row" style="margin:0 0 6px;align-items:center"><span class="mu" style="font-size:12px">Betaldatum:</span><input id="od" type="date" value="${tdy}" style="flex:0 0 auto"></div>
+<div class="tw"><table><tr><th>Till</th><th>Vad</th><th>Kategori</th><th>Datum</th><th>Förfaller</th><th>Belopp</th><th>Betalt</th><th>Kvar</th><th>Betala</th><th></th><th></th></tr>${f.concat(done).map(rowO).join('')||'<tr><td colspan="11" class="mu">Inga skulder här. Lägg till en ovan.</td></tr>'}</table></div>
+<h3 style="margin:16px 0 4px">Mina betalningar</h3><div class="tw"><table><tr><th>Datum</th><th>Till</th><th>Vad</th><th>Belopp</th><th></th></tr>${pays.map(e=>`<tr><td>${e.y.d}</td><td>${esc(e.o.who)}</td><td>${esc(e.o.what||'–')}</td><td class="pos">${kr(e.y.a)}</td><td><button title="Ångra" onclick="unpayO('${e.o.id}',${e.j})">✕</button></td></tr>`).join('')||'<tr><td colspan="5" class="mu">Inga betalningar än</td></tr>'}</table></div>`}
+function addOwe(){const w=$('#ow').value.trim(),a=num($('#oa').value);if(!w||!(a>0))return;S.owe.push({id:'o'+Date.now()+Math.floor(Math.random()*1e3),who:w,what:$('#ox').value.trim(),cat:$('#oc').value,amt:a,d:$('#od0').value||today(),due:$('#ou').value,pays:[]});save();draw()}
+function payO(id,all){const o=S.owe.find(x=>x.id==id);if(!o)return;const l=oL(o);let a=all?l:num($('#po_'+id).value);if(!(a>0))return;a=Math.min(a,l);o.pays.push({d:$('#od').value||today(),a});save();draw()}
+function unpayO(id,j){const o=S.owe.find(x=>x.id==id);if(!o)return;o.pays.splice(j,1);save();draw()}
+function saveO(id){const o=S.owe.find(x=>x.id==id);if(!o)return;const a=num($('#eo_a').value);if(!(a>0))return;o.who=$('#eo_w').value.trim()||o.who;o.what=$('#eo_x').value.trim();o.cat=$('#eo_c').value;o.due=$('#eo_u').value;o.amt=a;OE=null;save();draw()}
+function delO(id){if(DELID!=='o'+id){DELID='o'+id;draw();return}DELID=null;S.owe=S.owe.filter(x=>x.id!=id);save();draw()}
+
+let DF='Alla';
+function debtsIn(){const mo=today().slice(0,7),gm={},got={},pc={};let tot=0,over=0,inn=0,innM=0;const okB=b=>DF==='Alla'||cat(b)===DF;
+S.batches.forEach(b=>b.sales.forEach((x,i)=>{const o=x.q*x.p-x.paid,nm=(x.c||'').trim(),key=b.id+'|'+nm.toLowerCase();
+if(o>0){const g=gm[key]||(gm[key]={b,nm:nm||'(utan namn)',items:[],n:0,sum:0,paid:0,o:0,due:'',d:''});g.items.push({i,due:x.due||'',d:x.d});g.n++;g.sum+=x.q*x.p;g.paid+=x.paid;g.o+=o;if(x.due&&(!g.due||x.due<g.due))g.due=x.due;if(!g.d||x.d<g.d)g.d=x.d;pc[cat(b)]=(pc[cat(b)]||0)+o;if(okB(b)){tot+=o;if(x.due&&x.due<today())over+=o}}
+const p=x.pays||[],ini=x.paid-p.reduce((a,y)=>a+y.a,0);
+const add=(d,a,j)=>{const k=d+'|'+key+'|'+(j<0?'i':'p');const e=got[k]||(got[k]={d,nm:nm||'(utan namn)',b,a:0,refs:[],ini:j<0});e.a+=a;if(j>=0)e.refs.push({id:b.id,i,j});if(okB(b)){inn+=a;if(d.startsWith(mo))innM+=a}};
+if(ini>0)add(x.d,ini,-1);p.forEach((y,j)=>add(y.d,y.a,j))}));
+DG=Object.values(gm).sort((p,q)=>(p.due||'9999')<(q.due||'9999')?-1:1);
+DP=Object.values(got).sort((p,q)=>p.d<q.d?1:-1);
+return `<div class="mu">Det kunderna är skyldiga dig. Skulder för samma kund i samma omgång är ihopslagna, och en betalning går först till den äldsta.</div>
+<div class="kp">${k('Kunder är skyldiga',kr(tot),-tot)}${k('Varav förfallet',kr(over),-over)}${k('Inbetalt totalt',kr(inn))}${k('Inbetalt denna månad',kr(innM))}</div>
+${(()=>{const L=Object.entries(pc).sort((p,q)=>q[1]-p[1]);if(DF!=='Alla'&&!L.some(([c])=>c===DF))DF='Alla';const all=L.reduce((a,x)=>a+x[1],0);return L.length>1||DF!=='Alla'?`<div class="row" style="margin:14px 0 0;align-items:center"><span class="mu" style="font-size:12px">Produkt:</span><button class="${DF==='Alla'?'p':''}" onclick="DF='Alla';draw()">Alla · ${kr(all)}</button>${L.map(([c,v])=>`<button class="${DF===c?'p':''}" onclick="DF='${esc(c).replace(/'/g,"\\'")}';draw()">${esc(c)} · ${kr(v)}</button>`).join('')}</div>`:''})()}
+<h3 style="margin:16px 0 6px">Att få in${DF!=='Alla'?' · '+esc(DF):''}</h3><div class="row" style="margin:0 0 8px;align-items:center"><span class="mu" style="font-size:12px">Betaldatum:</span><input id="pd" type="date" value="${today()}" style="flex:0 0 auto"><span class="mu" style="font-size:12px">Skriv belopp vid kunden och tryck Betala, eller Allt.</span></div>${bankPick()}
+<div class="tw"><table><tr><th>Kund</th><th>Omgång</th><th>Förfaller</th><th>Totalt köpt</th><th>Betalt</th><th>Skyldig</th><th>Betala</th></tr>${DG.map((g,gi)=>!okB(g.b)?'':`<tr><td>${esc(g.nm)}</td><td>${esc(g.b.name)}</td><td class="${g.due&&g.due<today()?'neg':''}">${g.due||'–'}</td><td>${kr(g.sum)}</td><td>${kr(g.paid)}</td><td class="neg"><b>${kr(g.o)}</b></td><td style="white-space:nowrap"><input id="pg_${gi}" inputmode="decimal" placeholder="Belopp" style="width:90px"> <button onclick="payG(${gi})">Betala</button><button onclick="payG(${gi},1)">Allt</button></td></tr>`).join('')||'<tr><td colspan="7" class="mu">Inga skulder. Alla har betalat.</td></tr>'}</table></div>
+<h3 style="margin:20px 0 6px">Inbetalningar${DF!=='Alla'?' · '+esc(DF):''}</h3><div class="tw"><table><tr><th>Datum</th><th>Kund</th><th>Omgång</th><th>Belopp</th><th></th></tr>${DP.map((e,k2)=>!okB(e.b)?'':EP===k2?`<tr><td><input id="ee_d" type="date" value="${e.d}"></td><td>${esc(e.nm)}</td><td>${esc(e.b.name)}</td><td><input id="ee_a" inputmode="decimal" value="${e.a}" style="width:100px"${e.refs.length>1?' disabled':''}></td><td><button onclick="saveP(${k2})">Spara</button><button onclick="cancelE()">✕</button></td></tr>`:`<tr><td>${e.d}</td><td>${esc(e.nm)}</td><td>${esc(e.b.name)}</td><td class="pos">${kr(e.a)}</td><td>${e.ini?'<span class="mu" style="font-size:12px">vid försäljning</span>':`<button title="Ändra" onclick="EP=${k2};clr();draw()">✎</button><button title="Ångra" onclick="unpayG(${k2})">✕</button>`}</td></tr>`).join('')||'<tr><td colspan="5" class="mu">Inga inbetalningar än</td></tr>'}</table></div>`}
+function payG(gi,all){const g=DG[gi];if(!g)return;let a=all?g.o:num($('#pg_'+gi).value);if(a<=0)return;a=Math.min(a,g.o);if(!needBk(a))return;const dt=$('#pd').value||today();toBank(a,g.nm+' · '+g.b.name,dt);
+g.items.sort((p,q)=>((p.due||'9999')+p.d)<((q.due||'9999')+q.d)?-1:1);
+for(const it of g.items){if(a<=0)break;const x=g.b.sales[it.i],o=x.q*x.p-x.paid,t=Math.min(a,o);if(t<=0)continue;x.paid+=t;if(x.q*x.p-x.paid<0.005)x.paid=x.q*x.p;(x.pays=x.pays||[]).push({d:dt,a:t});a-=t}
+save();draw()}
+function unpayG(k2){const e=DP[k2];if(!e)return;e.refs.sort((p,q)=>q.j-p.j).forEach(r=>{const x=B(r.id).sales[r.i],y=x.pays[r.j];x.paid-=y.a;x.pays.splice(r.j,1)});save();draw()}
+function clr(){Object.keys(D).forEach(x=>{if(x.includes('|ee_'))delete D[x]})}
+function cancelE(){ES=EC=EP=null;clr();draw()}
+function fin(b){if(b.closed){const ls=b.sales.reduce((m,x)=>x.d>m?x.d:m,'');if(ls&&ls.slice(0,7)!==b.closed.slice(0,7))b.closed=ls;closeB(b.id,1)}else{save();draw()}}
+function saveSale(id,i){const b=B(id),x=b.sales[i],q=num($('#ee_q').value);let p=num($('#ee_p').value);const tt=num($('#ee_t').value);if(tt>0&&q)p=tt/q;if(!q||!p)return;x.d=$('#ee_d').value||x.d;x.c=$('#ee_c').value.trim();x.q=q;x.p=p;x.due=$('#ee_u').value;ES=null;clr();fin(b)}
+function saveCost(id,i){const a=num($('#ee_a').value);if(!a)return;const x=(id=='gen'?S.gen:B(id).costs)[i];x.d=$('#ee_d').value||x.d;x.t=$('#ee_t').value.trim()||x.t;x.a=a;EC=null;clr();id=='gen'?(save(),draw()):fin(B(id))}
+function saveP(k2){const e=DP[k2];if(!e)return;const d=$('#ee_d').value||e.d;let a=num($('#ee_a').value);
+if(e.refs.length==1&&a>0){const r=e.refs[0],x=B(r.id).sales[r.i],y=x.pays[r.j],mx=y.a+(x.q*x.p-x.paid);a=Math.min(a,mx);x.paid+=a-y.a;y.a=a}
+e.refs.forEach(r=>{B(r.id).sales[r.i].pays[r.j].d=d});EP=null;clr();save();draw()}
+function bsum(b){const m={};let paid=0,owe=0,over=0;b.sales.forEach(x=>{const o=x.q*x.p-x.paid,nm=(x.c||'').trim(),key=nm.toLowerCase();const g=m[key]||(m[key]={nm:nm||'(utan namn)',buy:0,paid:0,owe:0});g.buy+=x.q*x.p;g.paid+=x.paid;paid+=x.paid;if(o>0.005){g.owe+=o;owe+=o;if(x.due&&x.due<today())over+=o}});
+const L=Object.values(m).sort((a,c)=>c.owe-a.owe);
+return `<div class="card"><b>Inbetalt och skulder i ${esc(b.name)}</b><div class="kp">${k('Totalt inbetalt',kr(paid))}${k('Skulder',kr(owe),-owe)}${k('Varav förfallet',kr(over),-over)}</div>${L.length?`<div class="tw"><table><tr><th>Kund</th><th>Köpt</th><th>Betalt</th><th>Skyldig</th></tr>${L.map(g=>`<tr><td>${esc(g.nm)}</td><td>${kr(g.buy)}</td><td class="pos">${kr(g.paid)}</td><td class="${g.owe>0?'neg':''}">${g.owe>0?kr(g.owe):'–'}</td></tr>`).join('')}</table></div>`:'<div class="mu">Inga försäljningar än.</div>'}</div>`}
+function cdHint(b){const ls=b.sales.reduce((m,x)=>x.d>m?x.d:m,'');return ls&&ls.slice(0,7)!==b.closed.slice(0,7)?`<div class="row" style="margin:6px 0;align-items:center"><span>Senaste försäljning är ${ls}, men avslutet ligger i ${b.closed.slice(0,7)}.</span><button class="p" onclick="moveCD('${b.id}','${ls}')">Flytta till ${ls.slice(0,7)}</button></div>`:''}
+function setCD(id){const b=B(id),d=$('#cdn').value;if(!d)return;b.closed=d;closeB(id,1)}
+function moveCD(id,d){B(id).closed=d;closeB(id,1)}
+function mv(n){const a=M.split('-').map(Number),t=new Date(a[0],a[1]-1+n,1);M=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0');draw()}
+function mled(){const ev=[];S.batches.filter(inRep).forEach(b=>{b.sales.forEach(x=>{if(!(x.d||b.date).startsWith(M))return;ev.push({d:x.d,w:esc(b.name),t:'Försäljning '+qn(x.q)+' st'+(x.c?' till '+esc(x.c):''),a:x.q*x.p});ev.push({d:x.d,w:esc(b.name),t:'Inköp av sålda '+qn(x.q)+' st',a:-x.q*b.cost})});b.costs.forEach(x=>{if((x.d||b.date).startsWith(M))ev.push({d:x.d,w:esc(b.name),t:'Kostnad: '+esc(x.t),a:-x.a})})});
+(curRep()?[]:S.gen).forEach(x=>{if(x.d.startsWith(M))ev.push({d:x.d,w:'Allmänt',t:'Kostnad: '+esc(x.t),a:-x.a})});ev.sort((p,q)=>p.d<q.d?-1:p.d>q.d?1:0);
+return `<h3 style="margin:16px 0 4px">Vad ingår i månaden</h3><div class="mu" style="font-size:12px">Varje försäljning och kostnad räknas på sitt eget datum. Ligger något fel? Ändra datumet med ✎ på försäljningen. Allmänna kostnader ändrar du med ✎ under Allmänna kostnader.</div><div class="tw"><table><tr><th>Datum</th><th>Omgång</th><th>Vad</th><th>Belopp</th></tr>${ev.map(e=>`<tr><td>${e.d}</td><td>${e.w}</td><td>${e.t}</td><td class="${cl(e.a)}">${kr(e.a)}</td></tr>`).join('')||'<tr><td colspan="4" class="mu">Inget i den här månaden</td></tr>'}</table></div>`}
+function moveM(){const f=$('#mf').value,t=$('#mt').value;if(!f||!t||f===t){$('#mo').textContent='Välj två olika månader.';return}
+const nd=d=>{const mx=new Date(+t.slice(0,4),+t.slice(5,7),0).getDate(),day=Math.min(+d.slice(8,10),mx);return t+'-'+String(day).padStart(2,'0')};
+let n=0;S.batches.forEach(b=>{if(b.date.startsWith(f)){b.date=nd(b.date);n++;if(b.closed)snap(b)}});S.gen.forEach(x=>{if(x.d.startsWith(f)){x.d=nd(x.d);n++}});
+save();$('#mo').textContent=n?n+' poster flyttades från '+f+' till '+t+'.':'Inget att flytta i '+f+'.'}
+let LM='';
+let SCUR='SEK';function upd(){const q=num($('#sq').value),t=num($('#stt').value),e=$('#sh'),c=SCUR;if(!e)return;e.textContent=q&&t?qn(q)+' st · '+cm(t,c)+' totalt · '+cm(t/q,c)+' per st'+(c!=='SEK'?' = '+kr(t*fxr(c))+' (kurs '+String(fxr(c)).replace('.',',')+')':''):''}
+function setQ(v){const e=$('#sq');e.value=String(v).replace('.',',');e.dispatchEvent(new Event('input',{bubbles:true}));upd()}
+function stamp(){const e=$('#ss');if(!e)return;if(SE){e.innerHTML='<b class="neg">⚠ Kunde inte spara! Ta en säkerhetskopia nu.</b>';return}
+let lb=0;try{lb=+localStorage.getItem(K+'lb')||0}catch(x){}
+const d=lb?Math.floor((Date.now()-lb)/864e5):null;
+e.innerHTML='💾 Sparas automatiskt'+(LS?' ('+LS+')':'')+(d===null?'<br><span class="neg">Ingen säkerhetskopia än</span>':d>=7?'<br><span class="neg">Senaste kopia för '+d+' dagar sedan</span>':'')}
+function dl(){try{const b=new Blob([JSON.stringify(S)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='tracker-kopia-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();localStorage.setItem(K+'lb',Date.now());stamp()}catch(e){$('#bo').textContent='Nedladdning fungerar inte här. Använd Kopiera texten i stället.'}}
+function cp(){const t=$('#bx');t.select();try{document.execCommand('copy');localStorage.setItem(K+'lb',Date.now());$('#bo').textContent='Kopierad. Spara texten på ett säkert ställe.';stamp()}catch(e){$('#bo').textContent='Markera texten och kopiera själv.'}}
+document.addEventListener('input',e=>{const t=e.target;if(t.id&&t.id!='bx'&&/^(INPUT|TEXTAREA)$/.test(t.tagName)){D[V+'|'+t.id]=t.value;try{localStorage.setItem(K+'d',JSON.stringify(D))}catch(x){}}});
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+function nw(){return `<h2>Ny omgång</h2><div class="card"><div class="row"><input id="nn" placeholder="Namn, t.ex. 10 bilar 1"><input id="np" placeholder="Produkt (valfritt, t.ex. bilar)"><input id="nd" type="date" value="${today()}"><input id="nq" inputmode="decimal" placeholder="Antal"><input id="nc" inputmode="decimal" placeholder="Inköpspris per st" oninput="nbPrev()"></div>
+<div class="row" style="align-items:center"><span class="mu" style="font-size:13px">Priset är i</span>${curSel('ncur','SEK').replace('<select ','<select onchange="nbPrev()" ')}<label style="display:flex;gap:6px;align-items:center;flex:none"><input type="checkbox" id="nfx" style="width:auto;flex:none" onchange="nbPrev()"${S.feeOn?' checked':''}>Växlingsavgift</label><input id="nfee" inputmode="decimal" value="${String(S.fee??14).replace('.',',')}" style="width:60px;flex:0 0 auto" oninput="nbPrev()"><span>%</span></div>
+<div id="nbp" class="mu" style="margin:4px 0"></div><div class="row"><button class="p" onclick="addBatch()">Skapa</button></div></div>${fxCard()}`}
+function nbCalc(){const c=num($('#nc').value),q=num($('#nq').value)||0,cur=$('#ncur').value,on=$('#nfx').checked,fee=on?num($('#nfee').value)||0:0,r=fxr(cur),base=c*r,tot=base*feeF(fee);return{c,q,cur,on,fee,r,base,tot}}
+function nbPrev(){const el=$('#nbp');if(!el)return;const x=nbCalc();if(!(x.c>0)||(x.cur==='SEK'&&!x.on)){el.innerHTML='';return}
+ el.innerHTML=`Inköpspris i kronor: <b>${kr(x.tot)}</b> per st${x.q?' · totalt <b>'+kr(x.tot*x.q)+'</b>':''}<br><span style="font-size:12px">${x.cur!=='SEK'?cm(x.c,x.cur)+' × '+String(x.r).replace('.',',')+' kr = '+kr(x.base):kr(x.base)}${x.on?' + '+String(x.fee).replace('.',',')+' % växlingsavgift ('+kr(x.tot-x.base)+')':''}</span>`}
+function bak(){return `<h2>Säkerhetskopia</h2><div class="mu">Kopiera texten och spara den. Klistra in den här för att flytta datan till en annan dator.</div><div class="card"><textarea id="bx">${esc(JSON.stringify(S))}</textarea><div class="row"><button class="p" onclick="dl()">⬇ Ladda ner kopia (fil)</button><button onclick="cp()">Kopiera texten</button><button onclick="imp()">Importera texten</button><label class="fb">📂 Importera fil<input type="file" accept=".json,application/json,text/plain" hidden onchange="impFile(this)"></label><button onclick="const a=S.archive,bk=S.bank,rp=S.reps,lg=S.lagers,ow=S.owe,pv=S.priv,bgp=S.bg,olg=S.old,ivg=S.inv;S=seed();S.old=olg||[];S.inv=ivg||[];S.owe=ow||[];S.priv=pv||[];S.bg=bgp||[];S.archive=a||[];S.bank=bk||[];S.reps=rp||[];S.lagers=lg||[];RP='all';LP='all';save();go('rep')">Återställ exempeldata</button></div><div id="bo" class="mu"></div></div><div class="card"><b>Flytta data till en annan månad</b><div class="mu" style="font-size:12px">Flyttar inköpsdatum på alla omgångar, och datum på allmänna kostnader, från en månad till en annan. Bra om du har testat i fel månad. Dagen i månaden behålls.</div><div class="row"><input id="mf" type="month" value="${today().slice(0,7)}"><span style="align-self:center">→</span><input id="mt" type="month"><button class="p" onclick="moveM()">Flytta</button></div><div id="mo" class="mu" style="margin-top:6px"></div></div>`}
+function addBatch(){const n=$('#nn').value.trim(),q=num($('#nq').value);if(!n||!q)return;const x=nbCalc();S.feeOn=x.on;if(x.on)S.fee=x.fee;const id='b'+Date.now(),nb={id,name:n,date:$('#nd').value||today(),qty:q,cost:Math.round(x.tot*100)/100,cat:$('#np').value.trim(),sales:[],costs:[]};if(x.cur!=='SEK'||x.on)nb.fxi={cur:x.cur,price:x.c,rate:x.r,fee:x.fee};S.batches.push(nb);save();go(id)}
+function addSale(id,pre){pre=pre||'';const b=B(id),q=num($('#'+pre+'sq').value),c=pre?(($('#'+pre+'scur')||{}).value||'SEK'):SCUR,r=fxr(c),to=num($('#'+pre+'stt').value),tt=to*r;if(!q||!tt)return;const p=tt/q,v=$('#'+pre+'spd').value,paid=(v.trim()===''||num(v)*r>=tt)?q*p:num(v)*r;if(!needBk(paid,b))return;
+b.sales.push(Object.assign({d:$('#'+pre+'sd').value||today(),c:$('#'+pre+'sk').value.trim(),q,p,paid,due:$('#'+pre+'sdu').value},c!=='SEK'?{cur:c,fx:r,oT:to}:{}));const sk=tt-paid>0.005;const c0=$('#'+pre+'sk').value.trim(),bk=toBank(paid,(c0||'Försäljning')+' · '+b.name,$('#'+pre+'sd').value||today(),b,c);LM='Sparat: '+qn(q)+' st, totalt '+kr(tt)+', betalt '+kr(paid)+(sk?', skuld '+kr(tt-paid)+' (finns under Skulder)':'')+'.'+bk;if(pre){const t=document.createElement('div');t.style.cssText='position:fixed;left:20px;bottom:20px;z-index:60;background:var(--card);border:2px solid var(--ok);border-radius:10px;padding:10px 14px;font-size:14px;box-shadow:0 6px 24px rgba(0,0,0,.2)';t.textContent='✅ '+LM+' Finns under Produkter → '+b.name+'.';document.body.appendChild(t);setTimeout(()=>t.remove(),6000);LM=''}fin(b)}
+function lostPrev(c){const q=num($('#lq').value),el=$('#lp');if(el)el.innerHTML=q>0?'Förlust: <span class="neg">'+kr(q*c)+'</span> ('+qn(q)+' st × '+kr(c)+')':''}
+function addLost(id){const b=B(id),q=num($('#lq').value);if(!(q>0))return;const r=st(b).rem;if(q>r+1e-9){$('#lp').innerHTML='<span class="neg">Bara '+qn(r)+' st kvar i lager.</span>';return}const t=$('#lt').value.trim();b.costs.push({d:$('#ld').value||today(),t:'Förlorat '+qn(q)+' st'+(t?': '+t:''),a:Math.round(q*b.cost*100)/100,lost:q});fin(b)}
+function addCost(id){const o=num($('#ca').value),c=($('#ccur')||{}).value||'SEK',r=fxr(c),a=Math.round(o*r*100)/100,t=$('#ct').value.trim();if(!o)return;const x={d:$('#cd').value||today(),t:(t||'Kostnad')+(c!=='SEK'?' ('+cm(o,c)+' à '+String(r).replace('.',',')+')':''),a};if(c!=='SEK'){x.cur=c;x.orig=o;x.fx=r}(id=='gen'?S.gen:B(id).costs).push(x);id=='gen'?(save(),draw()):fin(B(id))}
+function del(id,w,i){const b=id=='gen'?null:B(id);(w=='c'?(b?b.costs:S.gen):w=='n'?b.notes:b.sales).splice(i,1);b&&b.closed&&w!='n'?fin(b):(save(),draw())}
+let DELID=null;
+function rm(id){if(DELID!==id){DELID=id;draw();return}DELID=null;S.batches=S.batches.filter(b=>b.id!=id);S.archive=(S.archive||[]).filter(x=>x.id!=id);save();go('rep')}
+function delA(id){if(DELID!=='a'+id){DELID='a'+id;draw();return}DELID=null;S.archive=(S.archive||[]).filter(x=>x.id!=id);save();draw()}
+function reopenM(){const ids=(S.archive||[]).filter(x=>x.buy.startsWith(M)&&B(x.id)&&B(x.id).closed).map(x=>x.id);ids.forEach(id=>{B(id).closed=null});S.archive=(S.archive||[]).filter(x=>!ids.includes(x.id));save();draw()}
+function imp(){try{const d=JSON.parse($('#bx').value);if(!d.batches)throw 0;const old=S.archive||[];S=d;if(!S.gen)S.gen=[];S.reps=S.reps||[];S.lagers=S.lagers||[];S.owe=S.owe||[];S.priv=S.priv||[];S.bg=S.bg||[];RP='all';RE=0;LP='all';LE=0;S.archive=S.archive||[];old.forEach(o=>{if(!S.archive.some(x=>x.id==o.id))S.archive.push(o)});save();go('rep')}catch(e){$('#bo').textContent='Texten går inte att läsa.'}}
+function parse(t){t=t.toLowerCase();let d=today(),m=t.match(/(\d{4})[-.](\d{1,2})[-.](\d{1,2})/);
+if(m){d=`${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`;t=t.replace(m[0],' ')}
+else{m=t.match(/(\d{1,2})\s*(jan|feb|mar|apr|maj|jun|jul|aug|sep|okt|nov|dec)\w*/);
+if(m){const mo='jan feb mar apr maj jun jul aug sep okt nov dec'.split(' ');d=`${new Date().getFullYear()}-${String(mo.indexOf(m[2])+1).padStart(2,'0')}-${m[1].padStart(2,'0')}`;t=t.replace(m[0],' ')}
+else if(/igår/.test(t)){const x=new Date();x.setDate(x.getDate()-1);d=ymd(x)}}
+let c='';const cm=t.replace('igår',' ').match(/(?:till|kund)\s+([a-zåäö][a-zåäö -]*)/);if(cm)c=cm[1].trim().replace(/(^|\s)\S/g,x=>x.toUpperCase());
+const n=(t.replace(/\b(?!0[ .])\d{1,3}(?:[ .]\d{3})+\b/g,m=>m.replace(/[ .]/g,'')).match(/\d+(?:[.,]\d+)?/g)||[]).map(v=>parseFloat(v.replace(',','.')));if(!n.length)return null;
+return{d,c,q:n.length>1?Math.min(...n):1,p:Math.max(...n)}}
+function parse2(t){t=t.toLowerCase();let d=today(),m=t.match(/(\d{4})[-.](\d{1,2})[-.](\d{1,2})/);
+if(m){d=`${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`;t=t.replace(m[0],' ')}
+else{m=t.match(/(\d{1,2})\s*(jan|feb|mar|apr|maj|jun|jul|aug|sep|okt|nov|dec)\w*/);
+if(m){const mo='jan feb mar apr maj jun jul aug sep okt nov dec'.split(' ');d=`${new Date().getFullYear()}-${String(mo.indexOf(m[2])+1).padStart(2,'0')}-${m[1].padStart(2,'0')}`;t=t.replace(m[0],' ')}
+else if(/igår/.test(t)){const x=new Date();x.setDate(x.getDate()-1);d=ymd(x)}}
+t=t.replace(/\b(?!0[ .])\d{1,3}(?:[ .]\d{3})+\b/g,m=>m.replace(/[ .]/g,''));
+t=t.replace(/(\d+)\s*(?:och\s*)?(?:en\s+|ett\s+)?halv\w*/g,(a,n)=>String(+n+0.5)).replace(/\b(?:en\s+|ett\s+)?halv\w*/g,'0.5');
+let cash=null,cr=null,all='';
+t=t.replace(/(\d+)\s*(?:kr|kronor)?\s*(cash|kontant|kredit|faktura)/g,(a,n,w)=>{if(/cash|kontant/.test(w))cash=(cash||0)+ +n;else cr=(cr||0)+ +n;return ' '});
+t=t.replace(/\b(cash|kontant|kredit|faktura)\b/g,(a,w)=>{all=/cash|kontant/.test(w)?'cash':'kredit';return ' '});
+const per=/styck|per st| [áà] /.test(t);
+const n=(t.match(/\d+(?:[.,]\d+)?/g)||[]).map(v=>parseFloat(v.replace(',','.')));
+let q,T;const single=(cash===null)!==(cr===null);
+if(cash!==null&&cr!==null){T=cash+cr;q=n.length?Math.min(...n):1}
+else if(single&&n.length<2){const a=cash!==null?cash:cr;all=cash!==null?'cash':'kredit';cash=cr=null;q=n.length?n[0]:1;T=a}
+else if(n.length>1){q=Math.min(...n);T=Math.max(...n)}
+else if(n.length==1){q=1;T=n[0]}
+else return null;
+if(per&&cash===null&&cr===null)T=q*T;
+const stop='och till kund kr kronor st sålde sålt igår styck per'.split(' ');
+let w=t.replace(/[^a-zåäö0-9.,\- ]/g,' ').split(/\s+/).map(x=>x.replace(/^[.,\-]+|[.,\-]+$/g,'')).filter(Boolean);const isN=x=>/^\d+(?:[.,]\d+)?$/.test(x);
+const qi=w.findIndex(x=>isN(x)&&parseFloat(x.replace(',','.'))===q);if(qi>=0&&w[qi+1]&&!isN(w[qi+1]))w.splice(qi+1,1);
+const c=w.filter(x=>!isN(x)&&!stop.includes(x)).join(' ').replace(/(^|\s)\S/g,x=>x.toUpperCase());
+let paid=T;
+if(cash!==null&&cr!==null)paid=cash;else if(cash!==null)paid=Math.min(cash,T);else if(cr!==null)paid=Math.max(T-cr,0);else if(all=='kredit')paid=0;
+let due='';if(T>paid){const x=new Date(d+'T12:00');x.setDate(x.getDate()+30);due=ymd(x)}
+return{d,c,q,T,paid,due}}
+function quick(){const r=parse2($('#qi').value);if(!r){$('#qo').textContent='Hittade inga siffror. Prova igen.';P=null;return}
+P=r;$('#qo').innerHTML=`${qn(r.q)} st, totalt ${kr(r.T)}${r.c?' till '+esc(r.c):''}, ${r.d}.<br>Betalt ${kr(r.paid)}${r.T>r.paid?', kredit '+kr(r.T-r.paid)+' (förfaller '+r.due+')':''}. Stämmer det? <button class="p" onclick="saveQ()">Spara</button>`}
+function saveQ(){if(!P)return;const b=B(V),pd=Math.min(P.paid,P.T);if(!needBk(pd,b))return;b.sales.push((()=>{const p=P.T/P.q;return{d:P.d,c:P.c||'',q:P.q,p,paid:P.paid>=P.T?P.q*p:P.paid,due:P.due}})());toBank(pd,(P.c||'Försäljning')+' · '+b.name,P.d,b);P=null;fin(b)}
+function micS(){const C=window.SpeechRecognition||window.webkitSpeechRecognition;if(!C){$('#qo').textContent='Röstinmatning stöds inte här. Skriv i stället.';return}
+try{R=new C();R.lang='sv-SE';R.onresult=e=>{$('#qi').value=e.results[0][0].transcript;quick()};R.onerror=()=>{$('#qo').textContent='Mikrofonen fungerar inte här. Skriv i stället.'};R.start()}catch(e){}}
+const num=s=>{s=String(s).trim().replace(/\s/g,'');if(/^[1-9]\d{0,2}(\.\d{3})+(,\d+)?$/.test(s))s=s.replace(/\./g,'');return parseFloat(s.replace(',','.'))||0};
+function editB(id){const b=B(id),n=$('#en').value.trim(),q=num($('#eq').value),c=num($('#ec').value);if(n)b.name=n;if(q)b.qty=q;b.cost=c;b.cat=$('#ep').value.trim();b.date=$('#ed').value||b.date;fin(b)}
+function addNote(id){const t=$('#nt').value.trim();if(!t)return;const b=B(id);(b.notes=b.notes||[]).push({d:today(),t});save();draw()}
+function micT(id){const C=window.SpeechRecognition||window.webkitSpeechRecognition;if(!C){$('#'+id).placeholder='Röstinmatning stöds inte här. Skriv i stället.';return}
+try{R=new C();R.lang='sv-SE';R.onresult=e=>{const el=$('#'+id);el.value=(el.value+' '+e.results[0][0].transcript).trim();el.dispatchEvent(new Event('input',{bubbles:true}))};R.start()}catch(e){}}
+function micE(){try{R&&R.stop()}catch(e){}R=null}
+sortSales();draw();
+
+/* ===== Assistent ===== */
+let AIP=null,AIL=[],AIO=0;
+const aiN=t=>String(t).toLowerCase().replace(/(\d+(?:[.,]\d+)?)\s*(?:tusen|k)\b/g,(a,n)=>String(parseFloat(n.replace(',','.'))*1000)).replace(/\b(?!0[ .])\d{1,3}(?:[ .]\d{3})+\b/g,m=>m.replace(/[ .]/g,'')).replace(/\s+/g,' ').trim();
+const aiNums=t=>(t.match(/\d+(?:[.,]\d+)?/g)||[]).map(v=>parseFloat(v.replace(',','.')));
+const aiHas=(t,w)=>{w=w.toLowerCase().trim();if(!w)return false;const i=t.indexOf(w);if(i<0)return false;const a=t[i-1],b=t[i+w.length],L=/[a-zåäö0-9]/;return !(a&&L.test(a))&&!(b&&L.test(b))};
+const aiDate=t=>{if(/igår/.test(t)){const x=new Date();x.setDate(x.getDate()-1);return ymd(x)}const m=t.match(/(\d{4})-(\d{1,2})-(\d{1,2})/);return m?`${m[1]}-${m[2].padStart(2,'0')}-${m[3].padStart(2,'0')}`:today()};
+function aiBank(t){return (S.bank||[]).slice().sort((p,q)=>q.n.length-p.n.length).find(x=>aiHas(t,x.n))||null}
+function aiCusts(){const m={};S.batches.forEach(b=>b.sales.forEach(x=>{const n=(x.c||'').trim();if(n)m[n.toLowerCase()]=n}));return Object.values(m)}
+function aiCust(t){return aiCusts().sort((p,q)=>q.length-p.length).find(n=>aiHas(t,n))||null}
+function aiBatch(t){const L=S.batches.slice().sort((p,q)=>q.name.length-p.name.length);return L.find(b=>aiHas(t,b.name))||L.find(b=>aiHas(t,cat(b)))||null}
+function aiOwe(nm){const L=[];S.batches.forEach(b=>b.sales.forEach((x,i)=>{if((x.c||'').trim().toLowerCase()!==nm.toLowerCase())return;const o=x.q*x.p-x.paid;if(o>0.004)L.push({b,x,i,o})}));L.sort((p,q)=>((p.x.due||'9999')+p.x.d)<((q.x.due||'9999')+q.x.d)?-1:1);return L}
+function bankAdd(bk,a,txt,d){bnInit(bk);a=Math.round(a*100)/100;bk.t=((bk.t||'').trim()?(bk.t||'').trim()+'\n':'')+(a<0?'-':'+')+Math.abs(a)+' kr · '+txt+' · '+(d||today());bk.a=Math.round((bk.a+a)*100)/100;bk.ns=Math.round((bk.ns+a)*100)/100;bk.d=today()}
+const aiHelp=`Prova till exempel:<br>• <i>Mongo betalade 30000 till Fan</i><br>• <i>Mongo betalade allt</i><br>• <i>Hur mycket är Mongo skyldig?</i><br>• <i>Sålde 2 guld dec till Omar för 61000 kredit</i><br>• <i>Lägg in 5000 på Rydell</i> / <i>Ta ut 2000 från Fan</i><br>• <i>Förlorat 1 st 10 bilar trasig</i><br>• <i>Kostnad 500 reklam på guld dec</i><br>• <i>Hur mycket har jag hos växlarna?</i><br>• <i>Visa skulder</i>`;
+function aiParse(raw){const t=aiN(raw);if(!t)return{err:'Skriv eller säg något först.'};
+ const bk=aiBank(t),cu=aiCust(t),ba=aiBatch(t),d=aiDate(t);
+ // navigering
+ const nv=t.match(/^(?:visa|öppna|gå till|ta mig till)\s+(.+)$/);
+ if(nv){const w=nv[1],map=[[/rapport/,'rep'],[/översikt/,'ov'],[/lager/,'lag'],[/privat/,'priv'],[/skuld/,'debt'],[/pengar|bank|växlar/,'mon'],[/kund/,'cus'],[/kostnad/,'gen'],[/säkerhet|backup/,'bak'],[/ny omgång/,'new']];
+  const b2=aiBatch(w);if(b2)return{nav:b2.id};
+  const h=map.find(([r])=>r.test(w));if(h)return{nav:h[1]}}
+ // frågor
+ if(/skyldig/.test(t)&&/(hur mycket|vad|vem|vilka|lista)/.test(t)){
+  if(cu){const L=aiOwe(cu),s=L.reduce((a,r)=>a+r.o,0);return{answer:s>0?`${esc(cu)} är skyldig <b class="neg">${kr(s)}</b>`+'<br>'+L.map(r=>`• ${esc(r.b.name)}: ${kr(r.o)}${r.x.due?' (förfaller '+r.x.due+')':''}`).join('<br>'):`${esc(cu)} är inte skyldig något.`}}
+  const m={};S.batches.forEach(b=>b.sales.forEach(x=>{const o=x.q*x.p-x.paid;if(o>0.004){const n=(x.c||'').trim()||'(utan namn)';m[n]=(m[n]||0)+o}}));const L=Object.entries(m).sort((p,q)=>q[1]-p[1]),s=L.reduce((a,r)=>a+r[1],0);
+  return{answer:L.length?`Kunderna är skyldiga <b class="neg">${kr(s)}</b> totalt.<br>`+L.map(([n,v])=>`• ${esc(n)}: ${kr(v)}`).join('<br>'):'Ingen är skyldig något.'}}
+ if(/(hur mycket|vad|saldo)/.test(t)&&/(bank|saldo|pengar|konto|växlar)/.test(t)&&!/(lägg|sätt|ta ut|dra)/.test(t)){
+  if(bk)return{answer:`${esc(bk.n)}: <b>${kr(bk.a)}</b>`};const a=S.bank||[];return{answer:a.length?`Totalt hos växlarna: <b>${kr(a.reduce((s,x)=>s+x.a,0))}</b><br>`+a.map(x=>`• ${esc(x.n)}: ${kr(x.a)}`).join('<br>'):'Du har inga växlare än.'}}
+ // betalning från kund
+ if(/betal/.test(t)&&cu&&!/(sål|kostnad)/.test(t)){
+  const L=aiOwe(cu),tot=L.reduce((a,r)=>a+r.o,0);if(!tot)return{err:esc(cu)+' är inte skyldig något.'};
+  let t2=t;if(bk)t2=t2.replace(bk.n.toLowerCase(),' ');const n=aiNums(t2.replace(/\d{4}-\d{1,2}-\d{1,2}/,' '));
+  let a=/(allt|hela|alltihop|full)/.test(t)?tot:(n.length?Math.max(...n):0);if(!(a>0))return{err:'Hur mycket betalade '+esc(cu)+'? Skriv beloppet, eller "allt".'};
+  const over=a>tot+0.004;a=Math.min(a,tot);const bank=bk||(S.bank||[]).find(x=>x.id===S.payBank)||null;if(!bank)return{err:(S.bank||[]).length?'Vilken växlare gick pengarna till? Säg t.ex. "till '+esc(S.bank[0].n)+'".':'Lägg till en växlare under Pengar först.'};
+  return{desc:`Registrera betalning: <b>${esc(cu)}</b> betalar <b>${kr(a)}</b> (${d})${over?' <span class="neg">(mer än skulden, max '+kr(tot)+')</span>':''}<br>Skuld före: ${kr(tot)} → efter: ${kr(tot-a)}<br>${bank?'Pengarna läggs på <b>'+esc(bank.n)+'</b>':'<span class="mu">Ingen växlare vald. Säg t.ex. "till Fan" så läggs pengarna där.</span>'}`,
+   run:()=>{let r=a;for(const e of L){if(r<=0)break;const x=e.x,o=x.q*x.p-x.paid,p=Math.min(r,o);if(p<=0)continue;x.paid+=p;if(x.q*x.p-x.paid<0.005)x.paid=x.q*x.p;(x.pays=x.pays||[]).push({d,a:p});r-=p}
+    if(bank)bankAdd(bank,a,cu+' betalning',d);[...new Set(L.map(e=>e.b))].forEach(b=>{if(b.closed)closeB(b.id,1)});save();draw();return `${cu} betalade ${kr(a)}.`+(bank?' Lagt på '+bank.n+'.':'')}}}
+ // försäljning
+ if(/(sålde|sålt|sälj|såld)/.test(t)){
+  if(!ba)return{err:'Vilken omgång? Säg namnet, t.ex. "guld dec".'};
+  let t2=t.replace(ba.name.toLowerCase(),' ');if(!aiHas(t,ba.name))t2=t2.replace(cat(ba).toLowerCase(),' ');let bank=null;
+  if(bk){bank=bk;t2=t2.replace(new RegExp('(?:in |och )?(?:på|till|i) '+bk.n.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g,'\\$&')),' ').replace(bk.n.toLowerCase(),' ')}
+  t2=t2.replace(/\b(sålde|sålt|säljer|såld|för|st|styck|stycken)\b/g,' ');const r=parse2(t2);if(!r||!r.T)return{err:'Jag hittade inget pris. Säg t.ex. "sålde 2 guld dec till Omar för 61000".'};
+  if(cu&&!r.c)r.c=cu;const rem=st(ba).rem;bank=bank||((S.bank||[]).find(x=>x.id===S.payBank)||null);const pd=Math.min(r.paid,r.T);if(pd>0&&!bank)return{err:(S.bank||[]).length?'Vilken växlare gick betalningen till? Säg t.ex. "till '+esc(S.bank[0].n)+'".':'Lägg till en växlare under Pengar först.'};
+  return{desc:`Ny försäljning i <b>${esc(ba.name)}</b>: ${qn(r.q)} st${r.c?' till <b>'+esc(r.c)+'</b>':''}, totalt <b>${kr(r.T)}</b> (${r.d})<br>Betalt ${kr(pd)}${r.T>pd?', kredit <b class="neg">'+kr(r.T-pd)+'</b> (förfaller '+r.due+')':''}${r.q>rem+1e-9?'<br><span class="neg">Obs: bara '+qn(rem)+' st kvar i lager.</span>':''}${pd>0?'<br>'+(bank?'Betalningen läggs på <b>'+esc(bank.n)+'</b>':'<span class="mu">Ingen växlare vald.</span>'):''}`,
+   run:()=>{const p=r.T/r.q;ba.sales.push({d:r.d,c:r.c||'',q:r.q,p,paid:pd>=r.T?r.q*p:pd,due:r.T>pd?r.due:''});if(pd>0&&bank)bankAdd(bank,pd,(r.c||'Försäljning')+' · '+ba.name,r.d);if(ba.closed)closeB(ba.id,1);save();draw();return 'Försäljningen är sparad i '+ba.name+'.'}}}
+ // förlorat
+ if(/(förlor|tappa|trasig|stul|stöld|svinn|sönder)/.test(t)){
+  if(!ba)return{err:'Vilken omgång? Säg namnet, t.ex. "10 bilar".'};const rem=st(ba).rem;let t2=t.replace(ba.name.toLowerCase(),' ');
+  const n=aiNums(t2.replace(/\d{4}-\d{1,2}-\d{1,2}/,' '));let q=/(allt|alla|hela)/.test(t)?rem:(n.length?n[0]:1);if(!(q>0))return{err:'Inget kvar i lager i '+esc(ba.name)+'.'};
+  if(q>rem+1e-9)return{err:'Bara '+qn(rem)+' st kvar i lager i '+esc(ba.name)+'.'};const why=(t.match(/(trasig\w*|stul\w*|stöld|sönder|tappa\w*|svinn)/)||[''])[0];
+  return{desc:`Markera <b>${qn(q)} st</b> i <b>${esc(ba.name)}</b> som förlorat${why?' ('+esc(why)+')':''}<br>Förlust: <b class="neg">${kr(q*ba.cost)}</b>`,
+   run:()=>{ba.costs.push({d,t:'Förlorat '+qn(q)+' st'+(why?': '+why:''),a:Math.round(q*ba.cost*100)/100,lost:q});fin(ba);return 'Markerat som förlorat.'}}}
+ // kostnad
+ if(/(kostnad|kostade|utgift)/.test(t)){
+  let t2=ba?t.replace(ba.name.toLowerCase(),' '):t;const n=aiNums(t2.replace(/\d{4}-\d{1,2}-\d{1,2}/,' '));if(!n.length)return{err:'Hur mycket kostade det?'};const a=Math.max(...n);
+  const txt=t2.replace(/\d+(?:[.,]\d+)?/g,' ').split(' ').filter(w=>w&&!'kostnad kostade utgift kr kronor på för till i lägg in en ny allmän igår'.split(' ').includes(w)).join(' ').trim()||'Kostnad';
+  return{desc:`Ny kostnad <b>${kr(a)}</b>: ${esc(txt)} (${d})<br>${ba?'På omgången <b>'+esc(ba.name)+'</b>':'Som <b>allmän kostnad</b>'}`,
+   run:()=>{const x={d,t:txt.charAt(0).toUpperCase()+txt.slice(1),a};if(ba){ba.costs.push(x);fin(ba)}else{S.gen.push(x);save();draw()}return 'Kostnaden är sparad.'}}}
+ // bank in/ut
+ if(bk&&/(lägg|sätt|sätta|in |insättning|fick|ta ut|tog ut|dra|uttag|minus|plus)/.test(t)){
+  const out=/(ta ut|tog ut|dra|uttag|minus|från)/.test(t);let t2=t.replace(bk.n.toLowerCase(),' ');const n=aiNums(t2.replace(/\d{4}-\d{1,2}-\d{1,2}/,' '));if(!n.length)return{err:'Hur mycket?'};const a=Math.max(...n)*(out?-1:1);
+  const why=(t2.match(/\b(?:för|från|till)\s+([a-zåäö][a-zåäö ]*)$/)||['',''])[1].trim();
+  return{desc:`${out?'Dra av':'Lägg in'} <b class="${out?'neg':'pos'}">${kr(Math.abs(a))}</b> ${out?'från':'på'} <b>${esc(bk.n)}</b><br>Saldo: ${kr(bk.a)} → ${kr(bk.a+a)}`,
+   run:()=>{bankAdd(bk,a,why||(out?'Uttag':'Insättning'),d);save();draw();return 'Saldot på '+bk.n+' är nu '+kr(bk.a)+'.'}}}
+ return{err:'Jag förstod inte riktigt.<br>'+aiHelp}}
+function aiGo(){const el=$('#aiq');if(!el)return;const r=aiParse(el.value);if(r.nav){go(r.nav);el.value='';$('#aio').innerHTML='';return}AIP=r.run?r:null;const o=$('#aio');
+ o.innerHTML=r.answer?`<div class="aib">${r.answer}</div>`:r.err?`<div class="aib">${r.err}</div>`:`<div class="aib">${r.desc}<div class="row" style="margin-top:8px"><button class="p" onclick="aiRun()">✔ Utför</button><button onclick="AIP=null;$('#aio').innerHTML=''">Avbryt</button></div></div>`}
+function aiRun(){if(!AIP)return;let m='';try{m=AIP.run()}catch(e){m='Något gick fel: '+e.message}AIP=null;AIL.unshift(new Date().toLocaleTimeString('sv-SE',{hour:'2-digit',minute:'2-digit'})+' '+m);AIL=AIL.slice(0,5);$('#aiq').value='';$('#aio').innerHTML=`<div class="aib pos">✔ ${esc(m)}</div>`;aiLog()}
+function aiLog(){const l=$('#ail');if(l)l.innerHTML=AIL.map(x=>`<div>${esc(x)}</div>`).join('')}
+function aiMicE(){micE();setTimeout(()=>{if($('#aiq').value.trim())aiGo()},900)}
+function aiTog(){AIO=!AIO;aiDraw();if(AIO)setTimeout(()=>$('#aiq')&&$('#aiq').focus(),50)}
+function aiDraw(){const w=$('#ai');if(!w)return;w.innerHTML=AIO?`<div class="aip"><div class="row" style="margin:0 0 6px;align-items:center"><b style="flex:1">🤖 Assistent</b><button onclick="$('#aio').innerHTML=aiHelp">?</button><button onclick="aiTog()">✕</button></div>
+<textarea id="aiq" placeholder="Skriv eller håll in mikrofonen, t.ex. &quot;Mongo betalade 30000 till Fan&quot;" style="height:60px" onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();aiGo()}"></textarea>
+<div class="row"><button onpointerdown="$('#aiq').value='';micT('aiq')" onpointerup="aiMicE()" onpointerleave="R&&aiMicE()">🎤 Håll och prata</button><button class="p" onclick="aiGo()">Tolka</button></div><div id="aio"></div><div id="ail" class="mu" style="font-size:12px;margin-top:6px"></div></div>`:`<button class="aif" onclick="aiTog()">🤖 Assistent</button>`;aiLog()}
+aiDraw();
+/* ===== Papperskorg / Ångra ===== */
+const TK=K+'_trash';let TRM='';
+function trGet(){try{return JSON.parse(localStorage.getItem(TK))||[]}catch(e){return[]}}
+function trSet(a){try{localStorage.setItem(TK,JSON.stringify(a.slice(0,25)))}catch(e){try{localStorage.setItem(TK,JSON.stringify(a.slice(0,8)))}catch(x){}}}
+function trLabel(n,a){try{
+ const f=id=>x=>x.id==id;
+ if(n==='delPr'){const o=S.priv.find(f(a[0]));return 'Privat skuld: '+(o?o.who+' '+cm(o.amt,o.cur):'')}
+ if(n==='delO'){const o=S.owe.find(f(a[0]));return 'Din skuld: '+(o?o.who+' '+kr(o.amt):'')}
+ if(n==='unpayPr'){const o=S.priv.find(f(a[0]));const y=o&&o.pays[a[1]];return 'Betalning från '+(o?o.who:'')+(y?' '+cm(y.a,o.cur):'')}
+ if(n==='unpayO'){const o=S.owe.find(f(a[0]));const y=o&&o.pays[a[1]];return 'Betalning till '+(o?o.who:'')+(y?' '+kr(y.a):'')}
+ if(n==='unpayG')return 'Kundbetalning';
+ if(n==='del'){const b=a[0]=='gen'?null:B(a[0]);if(a[1]=='c'){const x=(b?b.costs:S.gen)[a[2]];return 'Kostnad: '+(x?x.t+' '+kr(x.a):'')}if(a[1]=='n')return 'Anteckning'+(b?' i '+b.name:'');const x=b&&b.sales[a[2]];return 'Försäljning'+(x?': '+(x.c||'')+' '+qn(x.q)+' st '+kr(x.q*x.p):'')}
+ if(n==='rm'){const b=B(a[0]);return 'Omgång: '+(b?b.name:'')}
+ if(n==='delA')return 'Avslutad statistik';
+ if(n==='delBank'){const x=S.bank[a[0]];return 'Växlare: '+(x?x.n+' '+kr(x.a):'')}
+ if(n==='delBG')return 'Sparad summa';
+ if(n==='delOld'){const x=S.old[a[0]];return 'Gammalt lager: '+(x?x.n+' '+qn(x.q)+' st':'')}
+ if(n==='delInv'){const x=S.inv[a[0]];return 'Investering: '+(x?x.n+' '+kr(x.a):'')}
+ if(n==='delRet'){const x=S.inv[a[0]],r=x&&x.rets[a[1]];return 'Återbetalning'+(r?' '+kr(r.a):'')+(x?' i '+x.n:'')}
+ if(n==='delRep')return 'Rapportsida';if(n==='delLag')return 'Lagersida';
+}catch(e){}return 'Borttaget'}
+// put back what the snapshot had and the current data lacks; changes made since are kept
+function trMerge(O,C){let n=0;
+ const key=x=>x&&typeof x==='object'&&x.id!=null?'id:'+x.id:JSON.stringify(x);
+ const sk=x=>[x.d,x.c,x.q,x.p].join('|');
+ const arr=(oa,ca,kf,deep,onAdd)=>{if(!Array.isArray(oa))return ca;if(!Array.isArray(ca))ca=[];
+  oa.forEach((it,i)=>{const k=kf(it),m=ca.find(z=>kf(z)===k);if(!m){ca.splice(Math.min(i,ca.length),0,JSON.parse(JSON.stringify(it)));n++;onAdd&&onAdd(it)}else if(deep)deep(it,m)});return ca};
+ const pays=(o,c)=>{c.pays=arr(o.pays,c.pays,JSON.stringify)};
+ ['priv','owe'].forEach(k=>{if(O[k])C[k]=arr(O[k],C[k],key,pays)});
+ ['bank','gen','old','reps','lagers'].forEach(k=>{if(O[k])C[k]=arr(O[k],C[k],key)});
+ if(O.bg)C.bg=arr(O.bg,C.bg,key,(o,c)=>{(o.ids||[]).forEach(id=>{if(!(c.ids||[]).includes(id)){(c.ids=c.ids||[]).push(id);n++}})});
+ if(O.inv)C.inv=arr(O.inv,C.inv,key,(o,c)=>{c.rets=arr(o.rets,c.rets,JSON.stringify)});
+ if(O.archive)C.archive=arr(O.archive,C.archive,key,null,x=>{const b=(C.batches||[]).find(z=>z.id==x.id);if(b&&!b.closed)b.closed=x.closed});
+ if(O.batches)C.batches=arr(O.batches,C.batches,key,(o,c)=>{
+  c.sales=arr(o.sales,c.sales,sk,(os,cs)=>{const before=(cs.pays||[]).length;cs.pays=arr(os.pays,cs.pays,JSON.stringify,null,y=>{cs.paid=Math.min(cs.q*cs.p,(cs.paid||0)+(+y.a||0))})});
+  c.costs=arr(o.costs,c.costs,JSON.stringify);c.notes=arr(o.notes,c.notes,JSON.stringify)});
+ return n}
+function trRestore(i,full){const T=trGet(),e=T[i];if(!e)return;let O;try{O=JSON.parse(e.snap)}catch(x){return}
+ if(full){S=O}else{const n=trMerge(O,S);if(!n){TRM='Inget saknades. Det verkar redan vara tillbaka.';T.splice(i,1);trSet(T);save();draw();return}TRM='Återställt: '+e.label}
+ if(full)TRM='Allt är återställt till läget '+e.t;
+ if(V!=='trash')TRM='';T.splice(i,1);trSet(T);['gen','reps','lagers','owe','priv','bg','old','inv'].forEach(k=>{S[k]=S[k]||[]});save();draw();trToast()}
+function trToast(){const o=document.getElementById('trt');if(o)o.remove()}
+function trShow(label){trToast();const d=document.createElement('div');d.id='trt';
+ d.style.cssText='position:fixed;left:20px;bottom:20px;z-index:60;background:var(--card);color:var(--tx);border:1px solid var(--ln);border-radius:10px;padding:10px 14px;box-shadow:0 6px 24px rgba(0,0,0,.25);display:flex;gap:12px;align-items:center;font-size:14px;max-width:calc(100vw - 40px)';
+ d.innerHTML='🗑️ <span>Raderat: <b>'+esc(label)+'</b></span><button class="p" onclick="trRestore(0)">Ångra</button><button onclick="trToast()">✕</button>';
+ document.body.appendChild(d);clearTimeout(window._trT);window._trT=setTimeout(trToast,15000)}
+['delPr','delO','unpayPr','unpayO','unpayG','del','rm','delA','delBank','delBG','delOld','delInv','delRet','delRep','delLag'].forEach(n=>{const f=window[n];if(typeof f!=='function')return;
+ window[n]=function(...a){let label='';try{label=trLabel(n,a)}catch(e){}const before=JSON.stringify(S);const r=f.apply(this,a);
+  if(JSON.stringify(S)!==before){const T=trGet(),d=new Date(),p=x=>String(x).padStart(2,'0');T.unshift({t:today()+' '+p(d.getHours())+':'+p(d.getMinutes()),label,snap:before});trSet(T);trShow(label)}return r}});
+function trash(){const T=trGet();const m=TRM;TRM='';
+ return `<h2>Papperskorg</h2><div class="mu">Allt du raderar hamnar här. Tryck Återställ för att få tillbaka det. Det du har ändrat efteråt finns kvar.</div>
+ ${m?`<div class="card pos"><b>${esc(m)}</b></div>`:''}
+ <div class="tw"><table><tr><th>När</th><th>Vad</th><th></th></tr>${T.map((e,i)=>`<tr><td style="white-space:nowrap">${e.t}</td><td>${esc(e.label)}</td><td style="white-space:nowrap"><button class="p" onclick="trRestore(${i})">Återställ</button> <button title="Hela datan blir som den var just innan. Ändringar efter det försvinner." onclick="if(confirmFull(${i}))trRestore(${i},1)">Allt som det var</button></td></tr>`).join('')||'<tr><td colspan="3" class="mu">Papperskorgen är tom.</td></tr>'}</table></div>
+ <div class="mu" style="font-size:12px;margin-top:8px">De 25 senaste raderingarna sparas. <b>Allt som det var</b> gör hela appen som den var just innan raderingen. Använd den bara om vanlig Återställ inte räcker.</div>
+ ${T.length?`<div class="row"><button onclick="if(TRC){localStorage.removeItem(TK);TRC=0;draw()}else{TRC=1;draw()}">${TRC?'⚠ Tryck igen för att tömma':'Töm papperskorgen'}</button></div>`:''}`}
+let TRC=0,TRF=null;function confirmFull(i){if(TRF===i){TRF=null;return true}TRF=i;TRM='Tryck "Allt som det var" en gång till för att bekräfta. Ändringar efter raderingen försvinner.';draw();return false}
+
+/* NOVA-länk: öppna en sida via adressens #, t.ex. index.html#debt. Ändrar inget utseende. */
+function hashGo(){const h=(location.hash||'').slice(1);if(['rep','ov','lag','old','inv','mon','cus','debt','priv','gen','new','bak','trash','prod'].includes(h)){go(h);try{history.replaceState(null,'',location.pathname)}catch(e){}}}
+hashGo();window.addEventListener('hashchange',hashGo);
+window.addEventListener('storage',e=>{if(e.key===K&&e.newValue){try{const n=JSON.parse(e.newValue);if(n&&n.batches){S=n;draw()}}catch(x){}}});
+/* Mobil: importera backup-fil och visa vald flik i menyn */
+function impFile(i){const f=i.files&&i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$('#bx').value=r.result;imp()};r.readAsText(f)}
+(function(){const d0=draw;let lastV=null;draw=function(){d0.apply(this,arguments);try{const b=document.querySelector('#nav .on'),t=document.getElementById('mnavt');if(t)t.textContent=b?b.childNodes[0].textContent.trim():'Meny';if(V!==lastV){document.body.classList.remove('navo');if(lastV!==null&&innerWidth<=700)scrollTo(0,0);lastV=V}}catch(e){}}})();
+syncClosed=function(){let ch=0;S.batches.forEach(b=>{if(b.closed){b.closed=null;ch=1}});if((S.archive||[]).length){S.archive=[];ch=1}if(ch)save()};
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#nav button'))document.body.classList.remove('navo')});
+draw();
+
+/* Produkter: en sida i stället för alla omgångar i menyn */
+let PQ='';
+function prodv(){const q=PQ.trim().toLowerCase(),G={};
+S.batches.forEach(b=>{if(q&&!(b.name+' '+cat(b)).toLowerCase().includes(q))return;(G[cat(b)]=G[cat(b)]||[]).push(b)});
+const done=b=>{const x=st(b);return x.rem<=1e-9};
+const names=Object.keys(G).sort((a,b)=>{const la=G[a].some(x=>!done(x)),lb=G[b].some(x=>!done(x));return la!==lb?(la?-1:1):a.localeCompare(b,'sv')});
+const card=b=>{const x=st(b),pct=b.qty?Math.min(100,Math.round((x.sold+x.lost)/b.qty*100)):0,d=done(b);
+return `<button class="pc${d?' done':''}" onclick="go('${b.id}')"><div class="t"><span>📦 ${esc(b.name)}</span><span class="${ag(b)}" style="font-weight:500">${b.date}</span></div>
+<div class="m"><span>${d?'✓ Slutsåld':'Kvar: '+qn(x.rem)+' st'}</span><span>Sålda ${qn(x.sold)}/${qn(b.qty)}</span><span class="${cl(x.profit)}">Vinst ${kr(x.profit)}</span>${x.recv>0.5?`<span class="neg">Skyldig ${kr(x.recv)}</span>`:''}</div>
+<div class="bar"><i style="width:${pct}%"></i></div></button>`};
+const body=names.map(n=>{const L=G[n].slice().sort((a,b)=>done(a)!==done(b)?(done(a)?1:-1):(b.date||'').localeCompare(a.date||''));
+const act=L.filter(b=>!done(b)).length;
+return `<div class="pg"><b>${esc(n)}</b><span>${L.length} omgång${L.length==1?'':'ar'}${act?' · '+act+' pågår':''}</span></div>`+L.map(card).join('')}).join('');
+return `<h2>Produkter</h2><div class="mu">Alla omgångar, sorterade per produkt. Tryck på en omgång för att öppna den.</div>
+<div class="row"><input id="pq" placeholder="Sök omgång eller produkt" value="${esc(PQ)}" oninput="PQ=this.value;const c=this.selectionStart;draw();const e=$('#pq');if(e){e.focus();e.setSelectionRange(c,c)}"><button class="p" onclick="go('new')">＋ Ny omgång</button></div>
+${body||'<div class="mu" style="margin-top:12px">'+(q?'Inget matchar sökningen.':'Inga omgångar än.')+'</div>'}`}
+(function(){const d1=draw;draw=function(){d1.apply(this,arguments);try{
+const nav=$('#nav');if(!nav)return;let anchor=null;
+[...nav.querySelectorAll('button')].forEach(btn=>{const m=(btn.getAttribute('onclick')||'').match(/^go\('([^']+)'\)$/);if(!m)return;if(m[1]==='old')anchor=btn;if(B(m[1]))btn.remove()});
+const pb=document.createElement('button');pb.className=(V==='prod'||B(V))?'on':'';pb.setAttribute('onclick',"go('prod')");pb.textContent='📦 Produkter';
+const n=S.batches.filter(b=>st(b).rem>1e-9).length;if(n){const sm=document.createElement('small');sm.textContent=n+' pågående';pb.appendChild(sm)}
+if(anchor)anchor.after(pb);else nav.prepend(pb);
+const t=document.getElementById('mnavt');if(t){const b=B(V);t.textContent=b?'📦 '+b.name:V==='prod'?'📦 Produkter':t.textContent}
+const b=B(V);if(b){const m=$('#main');if(m&&!m.querySelector('.bk')){const k2=document.createElement('button');k2.className='bk';k2.textContent='‹ Alla produkter';k2.onclick=()=>go('prod');m.prepend(k2)}}
+}catch(e){}}})();
+
+// ===== Notis: 10 dagar på en produkt =====
+const D10=10;let N10H=0;
+function old10(){const t=Date.now();return S.batches.filter(b=>!b.closed&&b.date&&st(b).rem>1e-9).map(b=>({b,n:Math.floor((t-new Date(b.date+'T00:00'))/864e5),r:st(b).rem})).filter(x=>x.n>=D10).sort((p,q)=>q.n-p.n)}
+function notif(title,body,tag){try{if(!('Notification' in window)||Notification.permission!=='granted')return;const o={body,tag,icon:'icons/icon-192.png',badge:'icons/icon-192.png'};
+ if(navigator.serviceWorker&&location.protocol==='https:')navigator.serviceWorker.ready.then(r=>r.showNotification(title,o)).catch(()=>{try{new Notification(title,o)}catch(e){}});else new Notification(title,o)}catch(e){}}
+function chk10(){S.n10=S.n10||{};const L=old10();let ch=0;L.forEach(x=>{const k=x.b.id+'|'+x.b.date;if(!S.n10[k]){S.n10[k]=today();ch=1;notif('⏰ '+x.b.name+' – '+x.n+' dagar',qn(x.r)+' st kvar sedan '+x.b.date+'.',k)}});if(ch)save()}
+function askN(){if(!('Notification' in window)){alert('Den här webbläsaren stöder inte notiser.');return}Notification.requestPermission().then(()=>{chk10();draw()})}
+(function(){const d1=draw;draw=function(){d1.apply(this,arguments);try{const m=$('#main');if(!m||N10H)return;const L=old10();
+ const np=('Notification' in window)&&Notification.permission==='default';if(!L.length&&!np)return;
+ const w=document.createElement('div');w.className='card';w.style.cssText='border:2px solid #d97706;margin-bottom:10px';
+ w.innerHTML=(L.length?`<div style="display:flex;justify-content:space-between;gap:8px"><b>⏰ ${L.length} produkt${L.length>1?'er':''} har legat i ${D10}+ dagar</b><button onclick="N10H=1;draw()" title="Dölj">✕</button></div>`+L.map(x=>`<div style="padding:4px 0;cursor:pointer" onclick="go('${x.b.id}')"><b>${esc(x.b.name)}</b> <span class="${x.n>=28?'neg':''}" style="${x.n<28?'color:#d97706':''}">${x.n} dagar</span> <span class="mu">· ${qn(x.r)} st kvar</span></div>`).join(''):'')
+  +(np?`<div class="row" style="margin-top:6px"><span class="mu" style="font-size:13px">Få notis när en produkt legat i ${D10} dagar.</span><button class="p" onclick="askN()">🔔 Slå på notiser</button></div>`:'');
+ const k=m.querySelector('.bk');if(k)k.after(w);else m.prepend(w)}catch(e){}}})();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){chk10();draw()}});setInterval(chk10,36e5);
+// ===== Växlingskalkylator =====
+let FXA='',FXF='SEK',FXT='EUR';
+function fxcv(){const fee=S.fee??14,on=S.feeOn??true;return `<h2>Växling</h2><div class="mu">Räkna ut vad något kostar i en annan valuta, med eller utan växlingsavgift.</div>
+<div class="card"><div class="row" style="align-items:center"><input id="xa" inputmode="decimal" placeholder="Belopp, t.ex. 1000000" value="${esc(FXA)}" oninput="FXA=this.value;fxcCalc()" style="flex:1 1 160px">${curSel('xf',FXF).replace('<select ','<select onchange="FXF=this.value;fxcCalc()" ')}<span>betalas i</span>${curSel('xt',FXT).replace('<select ','<select onchange="FXT=this.value;fxcCalc()" ')}<button onclick="const a=FXF;FXF=FXT;FXT=a;draw()" title="Byt plats">⇄</button></div>
+<div class="row" style="align-items:center"><label style="display:flex;gap:6px;align-items:center;flex:none"><input type="checkbox" id="xon" style="width:auto;flex:none" ${on?'checked':''} onchange="S.feeOn=this.checked;save();fxcCalc()">Växlingsavgift</label><input id="xfee" inputmode="decimal" value="${String(fee).replace('.',',')}" style="width:60px;flex:0 0 auto" onchange="S.fee=num(this.value)||0;save();fxcCalc()" oninput="fxcCalc()"><span>%</span></div>
+<div id="xo" style="margin-top:10px"></div></div>${fxCard()}`}
+function fxcCalc(){const el=$('#xo');if(!el)return;const a=num($('#xa').value),f=$('#xf').value,t=$('#xt').value,on=$('#xon').checked,fee=on?num($('#xfee').value)||0:0;
+ if(!(a>0)){el.innerHTML='<span class="mu">Skriv ett belopp.</span>';return}
+ const sek=a*fxr(f),base=sek/fxr(t),tot=base*feeF(fee),rate=fxr(f)/fxr(t);
+ el.innerHTML=`<div class="kp">${k('Utan avgift',cm(base,t))}${on?k('Avgift '+String(fee).replace('.',',')+' %',cm(tot-base,t)):''}${k('Du betalar',cm(tot,t))}${t!=='SEK'?k('Kostar i kronor',kr(tot*fxr(t))):''}</div>
+ <div class="mu" style="font-size:12px">Kurs: 1 ${f} = ${(Math.round(rate*1e4)/1e4).toLocaleString('sv-SE')} ${t}${on?' · beloppet × 100/'+String(100-fee).replace('.',','):''}</div>`}
+(function(){const d1=draw;draw=function(){d1.apply(this,arguments);if(V==='fxc')fxcCalc();if(V==='new')nbPrev()}})();
+
+// ===== Leverantör & fakturor =====
+const supObj=(kd,id)=>kd==='i'?(S.inv||[]).find(x=>x.id===id):B(id);
+const supO=o=>{const p=o&&o.sup;if(!p)return 0;return Math.max(0,(p.inv||[]).reduce((a,y)=>a+y.a,0)-(p.pays||[]).reduce((a,y)=>a+y.a,0))};
+const supSF=o=>{const p=o&&o.sup;if(!p||(p.cur||'SEK')==='SEK'||!supFon(o))return 1;return feeF(p.fee??(o.fxi&&o.fxi.fee)??S.fee??14)};
+const supTot=()=>(S.inv||[]).reduce((a,o)=>a+fx(supO(o),o.sup&&o.sup.cur)*supSF(o),0)+S.batches.reduce((a,o)=>a+fx(supO(o),o.sup&&o.sup.cur)*supSF(o),0);
+const cm3=(v,c,f)=>!c||c==='SEK'?kr(v):cm(v,c)+` <span class="mu" style="font-size:11px;white-space:nowrap">≈ ${kr(fx(v,c)*f)}${f>1?' inkl. avgift':''}</span>`;
+function supBox(kd,id){const o=supObj(kd,id);if(!o)return '';const p=o.sup||{},cur=p.cur||'SEK',K2=kd+id,fi=(p.inv||[]).reduce((a,y)=>a+y.a,0),pa=(p.pays||[]).reduce((a,y)=>a+y.a,0),l=Math.max(0,fi-pa);
+ const L=[...(p.inv||[]).map((y,j)=>({t:'f',y,j})),...(p.pays||[]).map((y,j)=>({t:'p',y,j}))].sort((a,b)=>(a.y.d||'')<(b.y.d||'')?1:-1);
+ const bn=id2=>{if(id2==='kund')return '<span style="color:var(--bad)">→ Direkt till leverantör</span>';const x=(S.bank||[]).find(z=>z.id===id2);return x?esc(x.n):'–'};
+ return `<div class="card" style="border-left:4px solid var(--bad);margin-top:10px"><div class="row" style="margin:0;align-items:center"><b style="flex:1">💸 Betalningar till leverantör</b>${l>0?`<span class="neg"><b>Kvar att betala: ${cm3(l,cur,supSF(o))}</b></span>`:fi?'<span class="pos">✅ Allt betalt</span>':''}</div>
+ <div class="row" style="align-items:center"><input id="su_n${K2}" value="${esc(p.n||'')}" placeholder="Leverantörens namn" onchange="supSet('${kd}','${id}','n',this.value)"><span class="mu" style="font-size:13px">Valuta</span>${curSel('su_c'+K2,cur).replace('<select ',`<select onchange="supSet('${kd}','${id}','cur',this.value)" `)}${cur!=='SEK'?`<label style="display:flex;gap:6px;align-items:center;flex:none"><input type="checkbox" style="width:auto;flex:none" ${supFon(o)?'checked':''} onchange="supSet('${kd}','${id}','fon',this.checked)">Växlingsavgift</label><input inputmode="decimal" value="${String(p.fee??(o.fxi&&o.fxi.fee)??S.fee??14).replace('.',',')}" style="width:60px;flex:0 0 auto" onchange="supSet('${kd}','${id}','fee',num(this.value)||0)"><span>%</span>`:''}</div>
+ ${fi?`<div class="kp">${k('Skuld',cm3(fi,cur,supSF(o)))}${k('Betalat',cm2(pa,cur),pa)}${k('Kvar att betala',cm3(l,cur,supSF(o)),l>0?-1:0)}</div>`:''}
+ <div class="row"><input id="su_d${K2}" type="date" value="${today()}" style="flex:0 0 auto"><input id="su_a${K2}" inputmode="decimal" placeholder="Belopp">${cur!=='SEK'?`<select id="su_pc${K2}" style="flex:0 0 auto;width:auto;font-weight:600" title="Betalar i"><option>${cur}</option><option>SEK</option></select>`:''}<input id="su_t${K2}" placeholder="Anteckning (valfritt)"><button class="p" onclick="supPay('${kd}','${id}')">Betala</button>${l>0?`<button onclick="supPay('${kd}','${id}',1)">Betala allt</button>`:''}</div>
+ ${l>0?bankPick().replace(/name="pbk"/g,'name="pbk_'+K2+'"'):''}
+ ${L.length?`<div class="tw"><table><tr><th>Datum</th><th>Typ</th><th>Anteckning</th><th>Belopp</th><th>Växlare</th><th></th></tr>${L.map(e=>`<tr><td>${e.y.d}</td><td>${e.t==='f'?'Skuld':'<span class="pos">Betalning</span>'}</td><td class="mu" style="font-size:13px">${esc(e.y.t||'')}</td><td>${e.t==='p'&&e.y.pc&&e.y.pc!==cur?cm(e.y.po,e.y.pc):e.t==='p'&&!e.y.pc&&e.y.bk==='kund'?kr(e.y.sek):cm(e.y.a,cur)}</td><td>${e.t==='p'?bn(e.y.bk):''}</td><td><button onclick="supDel('${kd}','${id}','${e.t}',${e.j})">${DELID==='s'+K2+e.t+e.j?'⚠ Tryck igen':'✕'}</button></td></tr>`).join('')}</table></div>`:''}</div>`}
+const supT=b=>{const iv=(S.inv||[]).find(x=>x.bid===b.id);return iv&&iv.sup?iv:b.sup?b:null};
+const supFon=o=>{const p=o.sup||{};return p.fon!=null?!!p.fon:o.fxi?o.fxi.fee>0:!!S.feeOn};
+function supSet(kd,id,f,v){const o=supObj(kd,id);if(!o)return;o.sup=o.sup||{inv:[],pays:[]};
+ if(f==='cur'){const p=o.sup,old=p.cur||'SEK';if(v!==old){const k=fxr(old)/fxr(v),R=x=>Math.round(x*100)/100;(p.inv||[]).forEach(y=>{if(o.fxi&&/^Investering:/.test(y.t||''))y.a=R(o.fxi.orig*fxr(o.fxi.cur)/fxr(v));else if(!o.fxi&&kd==='i'&&/^Investering:/.test(y.t||''))y.a=R(o.a/fxr(v));else y.a=R(y.a*k)});(p.pays||[]).forEach(y=>{y.a=R(y.a*k)})}}o.sup[f]=typeof v==='string'?v.trim():v;save();draw()}
+function supInv(kd,id){const o=supObj(kd,id),K2=kd+id;if(!o)return;const a=num($('#su_a'+K2).value);if(!(a>0))return;o.sup=o.sup||{inv:[],pays:[]};o.sup.cur=o.sup.cur||'SEK';(o.sup.inv=o.sup.inv||[]).push({d:$('#su_d'+K2).value||today(),a,t:$('#su_t'+K2).value.trim()});save();draw()}
+function supPay(kd,id,all){const o=supObj(kd,id),K2=kd+id;if(!o||!o.sup)return;const p=o.sup,cur=p.cur||'SEK',l=supO(o);const fee=cur!=='SEK'&&supFon(o)?(p.fee??(o.fxi&&o.fxi.fee)??S.fee??14):0,pc=($('#su_pc'+K2)||{}).value||cur,inp=num($('#su_a'+K2).value);
+ let a=all?l:pc==='SEK'&&cur!=='SEK'?inp/(fxr(cur)*feeF(fee)):inp;a=Math.round(a*100)/100;if(!(a>0))return;a=Math.min(a,l);if(!(a>0))return;
+ const sek=!all&&pc==='SEK'&&cur!=='SEK'&&a<l?Math.round(inp*100)/100:Math.round(a*fxr(cur)*feeF(fee)*100)/100;if(!needBk(sek))return;
+ const bk=(S.bank||[]).find(z=>z.id===S.payBank),d=$('#su_d'+K2).value||today(),nm=(p.n||'Leverantör')+' · '+(o.n||o.name||'');
+ bnInit(bk);bk.t=((bk.t||'').trim()?(bk.t||'').trim()+'\n':'')+'−'+sek+' kr · '+nm+(cur!=='SEK'?' · '+cm(a,cur)+' à '+String(fxr(cur)).replace('.',',')+(fee?' +'+fee+' %':''):'')+' · '+d;bk.a=Math.round((bk.a-sek)*100)/100;bk.ns=Math.round((bk.ns-sek)*100)/100;bk.d=today();
+ (p.pays=p.pays||[]).push({d,a,sek,bk:bk.id,t:$('#su_t'+K2).value.trim(),pc,po:pc==='SEK'?sek:a});save();draw()}
+function supDel(kd,id,t,j){const o=supObj(kd,id),K2=kd+id;if(!o||!o.sup)return;if(DELID!=='s'+K2+t+j){DELID='s'+K2+t+j;draw();return}DELID=null;
+ if(t==='f')o.sup.inv.splice(j,1);else{const y=o.sup.pays[j],bk=(S.bank||[]).find(z=>z.id===y.bk);if(bk&&y.sek){bnInit(bk);bk.t=((bk.t||'').trim()?(bk.t||'').trim()+'\n':'')+'+'+y.sek+' kr · ångrad betalning till '+(o.sup.n||'leverantör')+' · '+today();bk.a=Math.round((bk.a+y.sek)*100)/100;bk.ns=Math.round((bk.ns+y.sek)*100)/100}o.sup.pays.splice(j,1)}save();draw()}
+(function(){const d1=draw;draw=function(){d1.apply(this,arguments);try{if(V==='inv')ivNPrev();const b=B(V);if(!b)return;const m=$('#main'),h=m&&m.querySelector('h2');if(!h)return;
+ const iv=(S.inv||[]).find(x=>x.bid===b.id),w=document.createElement('div');
+ w.innerHTML=(iv?`<div class="card" style="border-left:4px solid var(--ac);margin-top:10px"><div class="row" style="margin:0;align-items:center"><b style="flex:1">💼 Investering: ${esc(iv.n)}</b><a href="#" onclick="go('inv');return false">Öppna ›</a></div><div class="kp">${k('Investerat',kr(iv.a))}${iv.q?k('Per st',kr(iv.a/iv.q)):''}${k('Fått tillbaka',kr(ivBack(iv)),ivBack(iv))}${k('Kvar',kr(Math.max(0,iv.a-ivBack(iv))),iv.a-ivBack(iv)>0?-1:0)}</div>${iv.fxi?`<div class="mu" style="font-size:13px">${fxiTxt(iv.fxi,iv.a)}</div>`:''}${iv.sup?(()=>{const l=supO(iv),c=iv.sup.cur||'SEK';return `<div style="margin-top:8px;padding-top:8px;border-top:1px solid var(--ln);font-size:14px">💸 Leverantör <b>${esc(iv.sup.n||'')}</b>: ${l>0.005?`<span class="neg"><b>kvar att betala ${cm2(l,c)}</b></span>`:'<span class="pos">✅ allt betalt</span>'} <a href="#" onclick="go('inv');return false" style="margin-left:6px">Betala i Investeringar ›</a></div>`})():''}</div>`:(b.sup?supBox('b',b.id):''));
+ const anchor=h.nextElementSibling&&h.nextElementSibling.classList.contains('mu')?h.nextElementSibling:h;anchor.after(w)}catch(e){}}})();
+
+draw();chk10();getFx();lagetPost();
+</script><script>if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});</script>
+</body></html>
